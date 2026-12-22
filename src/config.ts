@@ -84,7 +84,10 @@ export const club = {
 
 // === Contact details ======================================================
 export const contact = {
-  legalEntity: 'BJJ Heidelberg e.V. i.Gr.', // e.V. i.Gr. = eingetragener Verein in Gründung. Eigenständiger Verein, nicht Teil der TSG.
+  legalEntity: 'BJJ Heidelberg e.V.', // Eingetragener Verein. Eigenständiger Verein, nicht Teil der TSG.
+  // Vereinsregister – Impressum.
+  registerCourt: 'Amtsgericht Mannheim',
+  registerNumber: 'VR 704980',
   // Vertretungsberechtigte:r (Vorstand) – fürs Impressum
   representative: 'Jan-Benedikt Jagusch',
   // Vereinssitz / eingetragene Anschrift – Impressum, Datenschutz, Footer
