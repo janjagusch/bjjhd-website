@@ -19,7 +19,8 @@ export default defineConfig({
 
   // === GitHub Pages configuration =========================================
   // Served under the custom apex domain (see public/CNAME).
-  site: 'https://bjjheidelberg.de',
+  // Overridable via SITE_URL (the .org mirror build sets it, see deploy.yml).
+  site: process.env.SITE_URL ?? 'https://bjjheidelberg.de',
 
   // Trailing slashes keep links consistent on GitHub Pages.
   trailingSlash: 'ignore',

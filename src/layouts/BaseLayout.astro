@@ -69,7 +69,9 @@ const alternates = routeKey
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    {(noindex || process.env.NOINDEX === 'true') && (
+      <meta name="robots" content="noindex, follow" />
+    )}
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
 
     <link rel="canonical" href={canonical} />
