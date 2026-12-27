@@ -1,8 +1,7 @@
 /**
  * Internationalisation layer.
  *
- * German is the default language and is served at the site root (/, /ueber-uns
- * …). English lives under /en. This file holds:
+ * The homepage is German. Translated supporting pages live under /en. This file holds:
  *   - the locale definitions
  *   - the route map (route key → path per locale) used for nav + hreflang
  *   - all repeated UI strings (nav, buttons, headings, weekday labels …)
@@ -18,14 +17,10 @@ export const defaultLocale: Locale = 'de';
 /** A string that exists in every locale. */
 export type Localized = Record<Locale, string>;
 
-export function altLocale(lang: Locale): Locale {
-  return lang === 'de' ? 'en' : 'de';
-}
-
 // === Route map ============================================================
 // Paths are WITHOUT the deploy base path; wrap them in withBase() at use time.
 export const routes = {
-  home: { de: '/', en: '/en' },
+  home: { de: '/', en: '/' },
   about: { de: '/ueber-uns', en: '/en/about' },
   beginners: { de: '/einsteiger', en: '/en/beginners' },
   // Landing page for the 8-week beginners course (not in the main nav).
@@ -43,20 +38,10 @@ export type RouteKey = keyof typeof routes;
 
 /** Build an anchor link on the home page for the given locale. */
 export function homeAnchor(lang: Locale, id: string): string {
-  const home = routes.home[lang];
-  return home === '/' ? `/#${id}` : `${home}#${id}`;
+  return `${routes.home[lang]}#${id}`;
 }
 
 // === UI strings ===========================================================
-interface NavStrings {
-  about: string;
-  training: string;
-  location: string;
-  prices: string;
-  rules: string;
-  signup: string;
-}
-
 interface ScheduleStrings {
   caption: string;
   day: string;
@@ -67,23 +52,16 @@ interface ScheduleStrings {
 }
 
 interface UI {
-  nav: NavStrings;
   ctaTrial: string;
   ctaMember: string;
   skip: string;
-  mainNav: string;
-  openMenu: string;
-  closeMenu: string;
   homeAria: string;
-  langSwitchLabel: string;
-  langSwitchAria: string;
   // Home page
   trainingHeading: string;
   locationHeading: string;
   locationIntro: string;
   mapsLink: string;
   mapsAria: string;
-  showerInfo: string;
   trialHeading: string;
   pricesHeading: string;
   priceSuffix: string;
@@ -118,29 +96,15 @@ interface UI {
 
 export const ui: Record<Locale, UI> = {
   de: {
-    nav: {
-      about: 'Über uns',
-      training: 'Training',
-      location: 'Ort',
-      prices: 'Preise',
-      rules: 'Regeln',
-      signup: 'Mitglied werden',
-    },
     ctaTrial: 'Probetraining buchen',
     ctaMember: 'Mitglied werden',
     skip: 'Zum Inhalt springen',
-    mainNav: 'Hauptnavigation',
-    openMenu: 'Menü öffnen',
-    closeMenu: 'Menü schließen',
     homeAria: 'Startseite',
-    langSwitchLabel: 'EN',
-    langSwitchAria: 'Switch to English',
     trainingHeading: 'Training',
     locationHeading: 'Wo wir trainieren',
     locationIntro: 'Wir trainieren in den Räumen der TSG 78 Heidelberg.',
     mapsLink: 'Route auf Google Maps öffnen\u00a0↗',
     mapsAria: 'Route auf Google Maps öffnen (öffnet in einem neuen Tab)',
-    showerInfo: 'Die Dusche kostet 50 Cent (Münzautomat).',
     trialHeading: 'Probetraining buchen',
     pricesHeading: 'Preise',
     priceSuffix: '/ Monat',
@@ -186,29 +150,15 @@ export const ui: Record<Locale, UI> = {
     footerDocuments: 'Dokumente',
   },
   en: {
-    nav: {
-      about: 'About',
-      training: 'Training',
-      location: 'Location',
-      prices: 'Prices',
-      rules: 'Rules',
-      signup: 'Sign up',
-    },
     ctaTrial: 'Book free trial class',
     ctaMember: 'Become a member',
     skip: 'Skip to content',
-    mainNav: 'Main navigation',
-    openMenu: 'Open menu',
-    closeMenu: 'Close menu',
     homeAria: 'Home',
-    langSwitchLabel: 'DE',
-    langSwitchAria: 'Auf Deutsch wechseln',
     trainingHeading: 'Training',
     locationHeading: 'Where we train',
     locationIntro: 'We train in the facilities of TSG 78 Heidelberg.',
     mapsLink: 'Open route on Google Maps\u00a0↗',
     mapsAria: 'Open route on Google Maps (opens in a new tab)',
-    showerInfo: 'Using the shower costs 50 cents (coin-operated).',
     trialHeading: 'Book a free trial class',
     pricesHeading: 'Prices',
     priceSuffix: '/ month',
@@ -254,15 +204,3 @@ export const ui: Record<Locale, UI> = {
     footerDocuments: 'Documents',
   },
 };
-
-/** Header navigation items for a locale. */
-export function getNav(lang: Locale) {
-  return [
-    { label: ui[lang].nav.about, href: routes.about[lang] },
-    { label: ui[lang].nav.training, href: homeAnchor(lang, 'training') },
-    { label: ui[lang].nav.location, href: homeAnchor(lang, 'location') },
-    { label: ui[lang].nav.prices, href: homeAnchor(lang, 'prices') },
-    { label: ui[lang].nav.rules, href: routes.rules[lang] },
-    { label: ui[lang].nav.signup, href: routes.signup[lang] },
-  ];
-}

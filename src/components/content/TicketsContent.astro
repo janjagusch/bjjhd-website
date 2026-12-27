@@ -22,7 +22,7 @@ const de = lang === 'de';
 
 <section class="section">
   <div class="container">
-    <h1>Tickets</h1>
+    <h1>{de ? 'Tagestickets' : 'Day passes'}</h1>
     {
       de ? (
         <div class="section__intro">
@@ -33,11 +33,11 @@ const de = lang === 'de';
             Beitrag enthalten.
           </p>
           <p>
-            Du willst noch kein Mitglied werden? Dann kannst du mit einem Ticket
-            am angeleiteten Training teilnehmen.
+            Du willst noch kein Mitglied werden? Mit einem Tagesticket kannst du
+            an einem angeleiteten Training teilnehmen.
           </p>
           <p>
-            Die Open Mat ist kostenlos für alle, dafür brauchst du kein Ticket.
+            Die Open Mat ist für alle kostenlos. Dafür brauchst du kein Tagesticket.
           </p>
         </div>
       ) : (
@@ -49,11 +49,11 @@ const de = lang === 'de';
             in the membership fee.
           </p>
           <p>
-            Not ready to become a member yet? You can join the instructed
-            classes by buying a ticket.
+            Not ready to become a member yet? You can join an instructed
+            class by buying a day pass.
           </p>
           <p>
-            The open mat is free for everyone, no ticket needed.
+            The open mat is free for everyone. You don’t need a day pass.
           </p>
         </div>
       )
@@ -65,8 +65,8 @@ const de = lang === 'de';
         lang={lang}
         title={
           de
-            ? 'Ticketkauf (bereitgestellt von Campai)'
-            : 'Ticket purchase (provided by Campai)'
+            ? 'Tagesticket buchen (bereitgestellt von Campai)'
+            : 'Book a day pass (provided by Campai)'
         }
       />
     </div>

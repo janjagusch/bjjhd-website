@@ -1,0 +1,93 @@
+---
+import { defaultLocale } from '../../i18n';
+import type { Locale } from '../../i18n';
+import { withBase } from '../../utils/withBase';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = defaultLocale } = Astro.props;
+const photos = [
+  {
+    name: 'instruction',
+    width: 920,
+    height: 613,
+    alt: {
+      de: 'Ein Trainer gibt Hinweise, während die Gruppe eine Bewegung am Boden übt.',
+      en: 'An instructor gives feedback as the group practices a movement on the mat.',
+    },
+  },
+  {
+    name: 'sparring',
+    width: 600,
+    height: 800,
+    alt: {
+      de: 'Zwei Mitglieder im blauen und violetten Gi beim Sparring auf der Matte.',
+      en: 'Two members in blue and purple gis spar on the mat.',
+    },
+  },
+  {
+    name: 'between-rounds',
+    width: 600,
+    height: 800,
+    alt: {
+      de: 'Zwei Mitglieder sitzen am Mattenrand auf einer Bank und unterhalten sich.',
+      en: 'Two members sit on a bench at the edge of the mat and talk.',
+    },
+  },
+];
+---
+
+<div class="visit__photos" id="first-training">
+  {photos.map(({ name, width, height, alt }) => (
+    <figure class={`visit__photo visit__photo--${name}`}>
+      <img
+        src={withBase(`/images/home/${name}.webp`)}
+        width={width}
+        height={height}
+        loading="lazy"
+        decoding="async"
+        alt={alt[lang]}
+      />
+    </figure>
+  ))}
+</div>
+
+<style>
+  .visit__photos {
+    display: grid;
+    grid-template-columns: 1.28fr 1fr 1fr;
+    gap: 18px;
+    margin-top: var(--space-xl);
+  }
+
+  .visit__photo img {
+    width: 100%;
+    height: clamp(175px, 23vw, 370px);
+    object-fit: cover;
+  }
+
+  .visit__photo--instruction img {
+    object-position: 35% center;
+  }
+
+  .visit__photo--sparring img {
+    object-position: center 72%;
+  }
+
+  .visit__photo--between-rounds img {
+    object-position: center 70%;
+  }
+
+  @media (max-width: 650px) {
+    .visit__photos {
+      grid-template-columns: 1fr;
+    }
+
+    .visit__photo img {
+      height: auto;
+      aspect-ratio: 1.28;
+    }
+  }
+</style>

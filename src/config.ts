@@ -42,8 +42,8 @@ export interface VenueBuilding {
   y: number;
   /** Side the label box sits on. Default: 'right'. */
   side?: 'left' | 'right';
-  /** 'warm' (default) highlights training rooms, 'dark' marks facilities. */
-  tone?: 'warm' | 'dark';
+  /** Training room by default. Use 'facility' for supporting locations. */
+  tone?: 'room' | 'facility';
 }
 
 export interface Coach {
@@ -169,7 +169,7 @@ export const venueMap = {
       x: 30.0,
       y: 39.0,
       side: 'right',
-      tone: 'dark',
+      tone: 'facility',
     },
     {
       room: 'Eingang Athleticon',
@@ -177,7 +177,7 @@ export const venueMap = {
       x: 19.3,
       y: 51.5,
       side: 'right',
-      tone: 'dark',
+      tone: 'facility',
     },
     {
       room: 'Haupteingang',
@@ -185,7 +185,7 @@ export const venueMap = {
       x: 81.8,
       y: 43.0,
       side: 'left',
-      tone: 'dark',
+      tone: 'facility',
     },
   ] satisfies VenueBuilding[],
 };
@@ -193,11 +193,6 @@ export const venueMap = {
 // === About / Club =========================================================
 export const about = {
   founded: '2026',
-  photo: '/images/about-group.jpg',
-  photoAlt: {
-    de: 'Gruppenfoto der Mitglieder von BJJ Heidelberg nach dem Training',
-    en: 'Group photo of BJJ Heidelberg members after training',
-  } satisfies Localized,
   paragraphs: [
     {
       de: 'BJJ Heidelberg wurde 2026 gegründet. Unser Ziel ist es, dir solides Brazilian Jiu-Jitsu in einer Atmosphäre beizubringen, in der sich absolute Anfänger und erfahrene Kampfsportler gleichermaßen willkommen fühlen.',
@@ -235,41 +230,6 @@ export const headCoach = {
     },
   ] satisfies Localized[],
 };
-
-// === Hero slideshow / Diashow =============================================
-// Optional crossfading background images for the landing-page hero.
-// Drop your photos into /public/images/slideshow/ and list them here.
-// Leave the array empty to keep the plain gradient background.
-export interface SlideshowImage {
-  /** Path relative to /public, e.g. "/images/slideshow/mat-1.jpg". */
-  src: string;
-  /** Alt text describing the image (localized, for screen readers). */
-  alt: Localized;
-}
-
-export const slideshow: SlideshowImage[] = [
-  {
-    src: '/images/slideshow/team-group.jpeg',
-    alt: {
-      de: 'BJJ Heidelberg – Brazilian Jiu-Jitsu',
-      en: 'BJJ Heidelberg – Brazilian Jiu-Jitsu',
-    },
-  },
-  {
-    src: '/images/slideshow/team-mat.jpeg',
-    alt: {
-      de: 'Trainingsgruppe von BJJ Heidelberg auf der Matte',
-      en: 'BJJ Heidelberg training group on the mat',
-    },
-  },
-  {
-    src: '/images/slideshow/high-ground.jpeg',
-    alt: {
-      de: 'Zwei Trainingspartner beim Sparring am Boden',
-      en: 'Two training partners sparring on the ground',
-    },
-  },
-];
 
 // === Training schedule ====================================================
 export const trainingSchedule: TrainingSlot[] = [
@@ -351,9 +311,12 @@ export const pricing: PriceItem[] = [
     note: { de: 'Unter 18 Jahren', en: 'Under 18 years' },
   },
   {
-    name: { de: 'Studierende', en: 'Students' },
+    name: { de: 'Ermäßigt', en: 'Reduced rate' },
     price: '€25',
-    note: { de: 'Mit gültigem Nachweis', en: 'With valid proof' },
+    note: {
+      de: 'Für Schüler, Studierende und Auszubildende mit gültigem Nachweis.',
+      en: 'For school pupils, university students and apprentices with valid proof.',
+    },
   },
 ];
 
