@@ -47,25 +47,23 @@
 }
 
 :root {
-  /* --- Colors: minimal light, editorial -------------------------------- */
-  --color-bg: #ffffff;
-  --color-bg-elevated: #f6f6f4;
-  --color-surface: #ffffff;
-  --color-border: #e6e4df;
-  --color-text: #16181d;
-  --color-text-muted: #6b7079;
-  --color-heading: #0e1013;
+  --color-bg: #f6f1e7;
+  --color-bg-elevated: #dcebe3;
+  --color-surface: #faf6ef;
+  --color-border: #aeb9af;
+  --color-border-on-dark: #51726a;
+  --color-text: #0f2524;
+  --color-text-muted: #405653;
+  --color-heading: var(--color-text);
 
-  /* Primary actions/links use deep ink. Change these to re-brand. */
-  --color-accent: #16181d;
-  --color-accent-hover: #3a3d44;
-  --color-accent-contrast: #ffffff;
-
-  /* A single restrained warm tint for small decorative highlights. */
-  --color-warm: #b5562b;
-  --color-warm-hover: #9a4623;
-
-  --color-focus: #2563eb;
+  --color-accent: #086c60;
+  --color-accent-hover: #064e46;
+  --color-accent-contrast: var(--color-bg);
+  --color-accent-on-dark: #82e1cb;
+  --color-warm: #9c3d23;
+  --color-action: #f15a30;
+  --color-action-hover: #fb7953;
+  --color-focus: var(--color-accent);
 
   /* --- Typography ------------------------------------------------------ */
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
@@ -122,8 +120,7 @@
 
 html {
   scroll-behavior: smooth;
-  /* Offset for the sticky header when jumping to anchors. */
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 1rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -159,6 +156,12 @@ h4 {
   text-wrap: balance;
 }
 
+h1,
+h2 {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
 h1 {
   font-size: clamp(2.25rem, 6vw, var(--fs-900));
 }
@@ -174,13 +177,14 @@ p {
 }
 
 a {
-  color: var(--color-warm);
-  text-decoration: none;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
   transition: color var(--transition);
 }
 
 a:hover {
-  color: var(--color-warm-hover);
+  color: var(--color-accent-hover);
 }
 
 ul,
@@ -218,6 +222,24 @@ ol {
   max-width: var(--container-width);
   margin-inline: auto;
   padding-inline: var(--container-pad);
+}
+
+.container--wide {
+  width: min(100% - 112px, 1440px);
+  max-width: none;
+  padding-inline: 0;
+}
+
+@media (max-width: 850px) {
+  .container--wide {
+    width: calc(100% - 56px);
+  }
+}
+
+@media (max-width: 560px) {
+  .container--wide {
+    width: calc(100% - 36px);
+  }
 }
 
 .section {
@@ -259,25 +281,22 @@ ol {
   padding: 0.85rem 1.6rem;
   font-size: var(--fs-400);
   font-weight: 700;
-  border-radius: var(--radius-full);
+  border-radius: 0;
+  text-decoration: none;
   border: 2px solid transparent;
   cursor: pointer;
   transition: background-color var(--transition), color var(--transition),
-    border-color var(--transition), transform var(--transition);
+    border-color var(--transition);
   text-align: center;
 }
 
-.btn:hover {
-  transform: translateY(-2px);
-}
-
 .btn--primary {
-  background-color: var(--color-accent);
-  color: var(--color-accent-contrast);
+  background-color: var(--color-action);
+  color: var(--color-text);
 }
 .btn--primary:hover {
-  background-color: var(--color-accent-hover);
-  color: var(--color-accent-contrast);
+  background-color: var(--color-action-hover);
+  color: var(--color-text);
 }
 
 .btn--ghost {

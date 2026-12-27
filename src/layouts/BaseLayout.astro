@@ -55,7 +55,7 @@ const canonical = routeKey
 const ogImageUrl = absolute(ogImage);
 
 // hreflang alternates: one per locale, plus x-default pointing at the default.
-const alternates = routeKey
+const alternates = routeKey && routeKey !== 'home'
   ? locales.map((l) => ({ hreflang: l, href: absolute(routes[routeKey][l]) }))
   : [];
 ---
@@ -68,7 +68,7 @@ const alternates = routeKey
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f6f1e7" />
     {(noindex || process.env.NOINDEX === 'true') && (
       <meta name="robots" content="noindex, follow" />
     )}
@@ -81,7 +81,7 @@ const alternates = routeKey
       ))
     }
     {
-      routeKey && (
+      routeKey && alternates.length > 0 && (
         <link
           rel="alternate"
           hreflang="x-default"
@@ -113,7 +113,7 @@ const alternates = routeKey
   </head>
   <body>
     <a class="skip-link" href="#main">{ui[lang].skip}</a>
-    <Header lang={lang} routeKey={routeKey} />
+    {routeKey !== 'home' && <Header lang={lang} />}
     <main id="main">
       <slot />
     </main>

@@ -10,12 +10,43 @@ interface Props {
 const { lang = defaultLocale } = Astro.props;
 const t = ui[lang];
 const de = lang === 'de';
+const photos = [
+  {
+    file: 'club-selfie.webp',
+    width: 920,
+    height: 690,
+    alt: {
+      de: 'Drei Vereinsmitglieder in unterschiedlichen Gis lächeln für ein Spiegelselfie.',
+      en: 'Three club members in different gis smile for a mirror selfie.',
+    },
+  },
+  {
+    file: 'partner-drill.webp',
+    width: 920,
+    height: 690,
+    alt: {
+      de: 'Zwei Trainingspartner üben einen Bewegungsablauf am Boden.',
+      en: 'Two training partners practice a ground technique.',
+    },
+  },
+];
 ---
 
-<section class="section">
+<section class="section beginners">
   <div class="container">
     <h1>{t.beginnersHeading}</h1>
     <p class="section__intro">{t.beginnersIntro}</p>
+    <div class="beginners__photos">
+      {photos.map(({ file, width, height, alt }) => (
+        <img
+          src={withBase(`/images/beginners/${file}`)}
+          width={width}
+          height={height}
+          alt={alt[lang]}
+          decoding="async"
+        />
+      ))}
+    </div>
 
     <div class="guide">
       <!-- What is BJJ -->
@@ -277,6 +308,28 @@ const de = lang === 'de';
 </section>
 
 <style>
+  .beginners {
+    padding-top: var(--space-lg);
+  }
+
+  .beginners__photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+  }
+
+  .beginners__photos img {
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 560px) {
+    .beginners__photos {
+      gap: var(--space-xs);
+    }
+  }
+
   .guide {
     margin-top: var(--space-2xl);
     display: grid;

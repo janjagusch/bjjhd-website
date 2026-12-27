@@ -11,9 +11,9 @@ export default defineConfig({
   // Update `site` below to the final domain so the URLs are correct.
   integrations: [
     sitemap({
-      // Keep the (noindex) confirmation pages out of the sitemap.
+      // Skip the old English homepage redirect and noindex pages.
       filter: (page) =>
-        !/\/(danke|en\/thank-you|beginners-ticket|en\/beginners-ticket)\/?$/.test(page),
+        !/\/(en|danke|en\/thank-you|beginners-ticket|en\/beginners-ticket)\/?$/.test(page),
     }),
   ],
 
