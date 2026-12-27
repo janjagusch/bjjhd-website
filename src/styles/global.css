@@ -24,53 +24,53 @@
     U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
     U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-/* Newsreader (variable) – headings */
-@font-face {
-  font-family: "Newsreader";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url(../fonts/newsreader-latin.woff2) format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Newsreader";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url(../fonts/newsreader-latin-ext.woff2) format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
-    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
-    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
 :root {
-  /* --- Colors: minimal light, editorial -------------------------------- */
-  --color-bg: #ffffff;
-  --color-bg-elevated: #f6f6f4;
-  --color-surface: #ffffff;
-  --color-border: #e6e4df;
-  --color-text: #16181d;
-  --color-text-muted: #6b7079;
-  --color-heading: #0e1013;
+  /* --- Palette (After Training / Wada 250) ------------------------------ */
+  --palette-paper: #f6f1e7;
+  --palette-deep-pool: #0f2524;
+  --palette-deep-teal: #086c60;
+  --palette-sea-green: #00b49b;
+  --palette-orange: #f15a30;
+  --palette-pale-teal: #d9eae2;
+  --palette-rule: #c7d2c7;
 
-  /* Primary actions/links use deep ink. Change these to re-brand. */
-  --color-accent: #16181d;
-  --color-accent-hover: #3a3d44;
-  --color-accent-contrast: #ffffff;
+  /* --- Semantic colors ---------------------------------------------------
+     Contrast (WCAG 2.2 AA): text on paper 14.2:1, link on paper 5.6:1, link
+     on pale teal 5.1:1, button text on orange 4.8:1 (5.5:1 on hover).
+     Orange and sea green are never used for small text on paper. */
+  --color-bg: var(--palette-paper);
+  --color-bg-elevated: var(--palette-pale-teal);
+  --color-surface: #fbf8f1;
+  --color-border: var(--palette-rule);
+  --color-text: var(--palette-deep-pool);
+  --color-text-muted: #3c514f;
+  --color-heading: var(--palette-deep-pool);
 
-  /* A single restrained warm tint for small decorative highlights. */
-  --color-warm: #b5562b;
-  --color-warm-hover: #9a4623;
+  --color-link: var(--palette-deep-teal);
+  --color-link-hover: #064f46;
+  --color-eyebrow: var(--palette-deep-teal);
+  --color-rule-accent: var(--palette-sea-green);
 
-  --color-focus: #2563eb;
+  /* Primary action (trial button): orange with Deep Pool text. */
+  --color-action: var(--palette-orange);
+  --color-action-hover: #f46f4b;
+  --color-action-contrast: var(--palette-deep-pool);
+
+  /* Secondary solid controls (skip link, etc.). */
+  --color-accent: var(--palette-deep-pool);
+  --color-accent-hover: #24403e;
+  --color-accent-contrast: var(--palette-paper);
+
+  /* Legacy names kept for components: now map to the link color. */
+  --color-warm: var(--color-link);
+  --color-warm-hover: var(--color-link-hover);
+
+  --color-focus: var(--palette-deep-pool);
 
   /* --- Typography ------------------------------------------------------ */
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
     Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-  --font-heading: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-heading: Georgia, "Iowan Old Style", "Times New Roman", Times, serif;
 
   --fs-300: 0.875rem;
   --fs-400: 1rem;
@@ -97,14 +97,15 @@
   --container-pad: 1.25rem;
 
   /* --- Radius & shadow ------------------------------------------------- */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
   --radius-full: 999px;
 
-  --shadow-sm: 0 1px 2px rgba(16, 18, 29, 0.06);
-  --shadow-md: 0 8px 24px rgba(16, 18, 29, 0.08);
-  --shadow-lg: 0 20px 50px rgba(16, 18, 29, 0.1);
+  /* Flat surfaces: no shadows. */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
 
   --transition: 180ms ease;
 }
@@ -154,9 +155,11 @@ h4 {
   font-family: var(--font-heading);
   line-height: var(--lh-tight);
   color: var(--color-heading);
-  font-weight: 600;
-  letter-spacing: -0.005em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 h1 {
@@ -174,13 +177,16 @@ p {
 }
 
 a {
-  color: var(--color-warm);
-  text-decoration: none;
+  color: var(--color-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
   transition: color var(--transition);
 }
 
 a:hover {
-  color: var(--color-warm-hover);
+  color: var(--color-link-hover);
+  text-decoration-thickness: 2px;
 }
 
 ul,
@@ -191,7 +197,7 @@ ol {
 /* --- Accessibility: visible focus --------------------------------------- */
 :focus-visible {
   outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
+  outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
 
@@ -206,6 +212,7 @@ ol {
   padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius-sm);
   font-weight: 700;
+  text-decoration: none;
   transition: top var(--transition);
 }
 .skip-link:focus {
@@ -221,7 +228,11 @@ ol {
 }
 
 .section {
-  padding-block: var(--space-3xl);
+  padding-block: var(--space-2xl);
+}
+
+.section + .section {
+  border-top: 1px solid var(--color-border);
 }
 
 .section--alt {
@@ -230,7 +241,7 @@ ol {
 
 .section__eyebrow {
   display: inline-block;
-  color: var(--color-warm);
+  color: var(--color-eyebrow);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -256,38 +267,47 @@ ol {
   align-items: center;
   justify-content: center;
   gap: var(--space-xs);
-  padding: 0.85rem 1.6rem;
+  min-height: 2.75rem;
+  padding: 0.8rem 1.5rem;
   font-size: var(--fs-400);
-  font-weight: 700;
-  border-radius: var(--radius-full);
+  font-weight: 600;
+  line-height: 1.3;
+  border-radius: var(--radius-sm);
   border: 2px solid transparent;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color var(--transition), color var(--transition),
-    border-color var(--transition), transform var(--transition);
+    border-color var(--transition);
   text-align: center;
 }
 
-.btn:hover {
-  transform: translateY(-2px);
-}
-
 .btn--primary {
-  background-color: var(--color-accent);
-  color: var(--color-accent-contrast);
+  background-color: var(--color-action);
+  color: var(--color-action-contrast);
 }
 .btn--primary:hover {
-  background-color: var(--color-accent-hover);
-  color: var(--color-accent-contrast);
+  background-color: var(--color-action-hover);
+  color: var(--color-action-contrast);
+  text-decoration: none;
 }
 
 .btn--ghost {
   background-color: transparent;
   color: var(--color-text);
-  border-color: var(--color-border);
+  border-color: var(--color-text);
 }
 .btn--ghost:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  background-color: var(--color-bg-elevated);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* Text link with arrow (secondary hero action). */
+.link-arrow {
+  font-weight: 600;
+}
+.link-arrow::after {
+  content: '\00a0\2192';
 }
 
 /* --- Cards --------------------------------------------------------------- */
@@ -296,7 +316,6 @@ ol {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-lg);
-  box-shadow: var(--shadow-sm);
 }
 
 /* --- Generic grid -------------------------------------------------------- */
@@ -323,6 +342,8 @@ ol {
 /* --- Prose (legal pages) ------------------------------------------------- */
 .prose {
   max-width: 75ch;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 .prose h2 {
   margin-top: var(--space-2xl);
@@ -340,13 +361,13 @@ ol {
   color: var(--color-text);
 }
 .prose .placeholder {
-  color: var(--color-warm);
+  color: var(--color-text);
   font-weight: 600;
 }
 
 /* Reviewer note box used on legal pages */
 .note {
-  border-left: 4px solid var(--color-warm);
+  border-left: 4px solid var(--color-rule-accent);
   background-color: var(--color-bg-elevated);
   padding: var(--space-md) var(--space-lg);
   border-radius: var(--radius-sm);
