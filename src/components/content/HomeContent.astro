@@ -4,7 +4,14 @@ import TrainingSchedule from '../TrainingSchedule.astro';
 import CampaiSignup from '../CampaiSignup.astro';
 import VenueMap from '../VenueMap.astro';
 import StructuredData from '../StructuredData.astro';
-import { campai, contact, pricing } from '../../config';
+import {
+  campai,
+  contact,
+  pricing,
+  trainingSchedule,
+  beginnersCourse,
+  isBeginnersCourseActive,
+} from '../../config';
 import { withBase } from '../../utils/withBase';
 import { ui, routes, homeAnchor, defaultLocale } from '../../i18n';
 import type { Locale } from '../../i18n';
@@ -16,13 +23,96 @@ interface Props {
 const { lang = defaultLocale } = Astro.props;
 const t = ui[lang];
 const de = lang === 'de';
+
+// Compact schedule band, derived from the single source of truth.
+const bandItems = trainingSchedule.map((slot) => {
+  const day = t.weekdaysShort[slot.day.toLowerCase()] ?? slot.day;
+  const start = slot.time.split(/\s|–|-/)[0];
+  const label = slot.title.en === 'Open Mat' ? slot.title[lang] : '';
+  return { day, start, label };
+});
+
+// Only promote the beginners course while it is still running or upcoming.
+const showCourse = isBeginnersCourseActive();
 ---
 
 <StructuredData />
 <Hero lang={lang} />
 
+<section class="band" aria-label={t.bandLabel}>
+  <div class="container band__inner">
+    <ul class="band__list">
+      {
+        bandItems.map((item) => (
+          <li class="band__item">
+            <span class="band__day">{item.day}</span> {item.start}
+            {item.label && <> {item.label}</>}
+          </li>
+        ))
+      }
+    </ul>
+    <a href={homeAnchor(lang, 'training')} class="band__link link-arrow"
+      >{t.bandLink}</a
+    >
+  </div>
+</section>
+
+<!-- 1 + 2. Training: timetable + first-visit details -->
+<section id="training" class="section">
+  <div class="container">
+    <h2>{t.trainingHeading}</h2>
+    <p class="section__intro">
+      {
+        de
+          ? 'Wir trainieren Brazilian Jiu-Jitsu im Gi. Anfänger sind jederzeit willkommen.'
+          : 'We train Brazilian Jiu-Jitsu in the gi. Beginners are welcome any time.'
+      }
+    </p>
+    <div class="training__layout">
+      <TrainingSchedule lang={lang} />
+      <aside class="first-visit" aria-labelledby="first-visit-title">
+        <h3 id="first-visit-title">{de ? 'Dein erster Besuch' : 'Your first visit'}</h3>
+        {
+          de ? (
+            <ul>
+              <li>Mindestalter 16.</li>
+              <li>
+                Für dein <a href={homeAnchor(lang, 'trial')}>Probetraining</a>{' '}
+                reicht normale Sportkleidung.
+              </li>
+              <li>
+                Wenn du dich vorher meldest, können wir dir wahrscheinlich einen
+                Gi leihen.
+              </li>
+              <li>
+                Bitte lies auch unsere{' '}
+                <a href={withBase(routes.rules[lang])}>Regeln</a>.
+              </li>
+            </ul>
+          ) : (
+            <ul>
+              <li>Minimum age 16.</li>
+              <li>
+                For your <a href={homeAnchor(lang, 'trial')}>trial session</a>{' '}
+                regular sportswear is fine.
+              </li>
+              <li>
+                If you message us beforehand, we can probably lend you a gi.
+              </li>
+              <li>
+                Please also read our{' '}
+                <a href={withBase(routes.rules[lang])}>rules</a>.
+              </li>
+            </ul>
+          )
+        }
+      </aside>
+    </div>
+  </div>
+</section>
+
 <!-- 0. What is BJJ? (intro + link to the beginner's guide) -->
-<section id="what" class="section section--alt">
+<section id="what" class="section">
   <div class="container">
     <h2>{t.whatHeading}</h2>
     {
@@ -48,37 +138,6 @@ const de = lang === 'de';
     <p style="margin-top: var(--space-md);">
       <a href={withBase(routes.beginners[lang])}>{t.whatLink}</a>
     </p>
-  </div>
-</section>
-
-<!-- 1 + 2. Training: Gi + days -->
-<section id="training" class="section">
-  <div class="container">
-    <h2>{t.trainingHeading}</h2>
-    {
-      lang === 'de' ? (
-        <p class="section__intro">
-          Wir trainieren Brazilian Jiu-Jitsu im Gi. Anfänger sind jederzeit
-          willkommen, Mindestalter 16. Für dein
-          <a href={homeAnchor(lang, 'trial')}>Probetraining</a> kannst du in
-          normaler Sportkleidung kommen – wenn du dich vorher meldest, können wir
-          dir wahrscheinlich einen Gi leihen. Bitte lies auch unsere
-          <a href={withBase(routes.rules[lang])}>Regeln</a>.
-        </p>
-      ) : (
-        <p class="section__intro">
-          We train Brazilian Jiu-Jitsu in the Gi. Beginners are welcome any
-          time, minimum age 16. For your
-          <a href={homeAnchor(lang, 'trial')}>trial session</a> you can come in
-          regular sportswear – if you message us beforehand, we can probably lend
-          you a Gi. Please also read our
-          <a href={withBase(routes.rules[lang])}>rules</a>.
-        </p>
-      )
-    }
-    <div style="margin-top: var(--space-xl);">
-      <TrainingSchedule lang={lang} />
-    </div>
   </div>
 </section>
 
@@ -148,6 +207,24 @@ const de = lang === 'de';
         </p>
       )
     }
+    {
+      showCourse && (
+        <p class="course-promo">
+          {de ? (
+            <>
+              Neu im BJJ? Unser <a href={withBase(routes.course[lang])}>Anfängerkurs</a>{' '}
+              startet am {beginnersCourse.startDate[lang]}.
+            </>
+          ) : (
+            <>
+              New to BJJ? Our{' '}
+              <a href={withBase(routes.course[lang])}>beginners course</a> starts
+              on {beginnersCourse.startDate[lang]}.
+            </>
+          )}
+        </p>
+      )
+    }
     <div style="margin-top: var(--space-xl);">
       <CampaiSignup src={campai.trialFormSrc} lang={lang} />
     </div>
@@ -207,6 +284,73 @@ const de = lang === 'de';
 </section>
 
 <style>
+  /* --- Schedule band --- */
+  .band {
+    background-color: var(--color-bg-elevated);
+    border-top: 2px solid var(--color-rule-accent);
+  }
+  .band__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs) var(--space-xl);
+    padding-block: var(--space-md);
+  }
+  .band__list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 var(--space-md);
+    margin: 0;
+    padding: 0;
+    font-weight: 600;
+  }
+  .band__item + .band__item::before {
+    content: '/';
+    margin-right: var(--space-md);
+  }
+  @media (max-width: 520px) {
+    .band__list {
+      flex-direction: column;
+      align-items: center;
+    }
+    .band__item + .band__item::before {
+      content: none;
+    }
+  }
+  .band__link {
+    font-size: var(--fs-300);
+    padding-block: 0.4rem;
+  }
+
+  /* --- Training layout --- */
+  .training__layout {
+    display: grid;
+    gap: var(--space-xl);
+    margin-top: var(--space-xl);
+    align-items: start;
+  }
+  @media (min-width: 960px) {
+    .training__layout {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+  .first-visit {
+    border-top: 2px solid var(--color-rule-accent);
+    padding-top: var(--space-md);
+  }
+  .first-visit ul {
+    margin-top: var(--space-sm);
+    display: grid;
+    gap: var(--space-xs);
+  }
+  .course-promo {
+    margin-top: var(--space-md);
+    font-weight: 600;
+  }
+
   .price {
     text-align: center;
   }
@@ -214,9 +358,10 @@ const de = lang === 'de';
     font-size: var(--fs-500);
   }
   .price__amount {
-    color: var(--color-accent);
+    color: var(--color-text);
+    font-family: var(--font-heading);
     font-size: var(--fs-700);
-    font-weight: 800;
+    font-weight: 400;
     margin-top: var(--space-xs);
   }
   .price__suffix {
