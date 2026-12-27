@@ -5,7 +5,8 @@ by impact — nothing else ranks meaningfully until the 🔴 items are done.
 
 ## 🔴 Critical
 
-- [ ] **Fix the canonical domain.** `astro.config.mjs` uses
+- [x] **Fix the canonical domain** (now `https://bjj-heidelberg.org`, see README).  
+  Original note: `astro.config.mjs` uses
       `site: 'https://janjagusch.github.io'` + `base: '/bjjhd-website'`, but the
       real domain is `bjjheidelberg.de`. Set up the custom domain
       (`public/CNAME` → `www.bjjheidelberg.de`), change to
@@ -39,11 +40,11 @@ by impact — nothing else ranks meaningfully until the 🔴 items are done.
     German-only.
   - TODO (later): consider translating the legal pages' footer targets / an
     English Impressum if you want full English-side parity.
-- [ ] **Add missing meta / social tags** in `BaseLayout.astro`:
-  - [ ] `<link rel="canonical">`
-  - [ ] `og:image` (preview image for WhatsApp / Instagram shares)
-  - [ ] `og:url`
-  - [ ] Twitter card tags
+- [x] **Add missing meta / social tags** in `BaseLayout.astro`:
+  - [x] `<link rel="canonical">`
+  - [x] `og:image` (preview image for WhatsApp / Instagram shares)
+  - [x] `og:url`
+  - [x] Twitter card tags
 - [ ] **Give the homepage an explicit, keyword-rich title + description.**
       Currently falls back to the generic default. e.g. *"Brazilian Jiu-Jitsu
       in Heidelberg | BJJ Heidelberg — Free Trial Class"* with a location +

@@ -113,6 +113,34 @@ Entsprechender Hinweis steht in der Datenschutzerklärung (Abschnitt prüfen).
 
 ---
 
+## SEO & Google Search Console
+
+Kanonische Domain: **https://bjj-heidelberg.org** (`bjjheidelberg.de` leitet
+dorthin weiter). Im Code ist bereits vorhanden:
+
+- `astro.config.mjs`: `site` (Standard `https://bjj-heidelberg.org`, per `SITE_URL` überschreibbar) und
+  `@astrojs/sitemap` → `sitemap-index.xml` / `sitemap-0.xml` mit `hreflang`-Alternativen (de/en, `x-default` = de).
+  Bestätigungs- und Ticketseiten (`noindex`) sind ausgenommen.
+- `src/pages/robots.txt.ts`: `Allow: /` plus `Sitemap:`-Zeile (aus `site` abgeleitet).
+- `BaseLayout.astro`: `canonical`, `hreflang`, Open Graph / Twitter Cards (Bild: `club.ogImage`
+  in `src/config.ts`, 1200×630) und `noindex` über die Prop `noindex`.
+- `StructuredData.astro`: JSON-LD `SportsActivityLocation` (Adresse, Öffnungszeiten aus dem Trainingsplan).
+
+### Property in der Search Console einrichten
+
+1. <https://search.google.com/search-console> → **Property hinzufügen** → Typ **Domain** `bjj-heidelberg.org`
+   (empfohlen, deckt www/https ab).
+2. Verifizieren per **DNS-TXT-Eintrag** (`google-site-verification=...`) beim Domain-Registrar.
+   Das ist die robusteste Variante und braucht keine Code-Änderung.
+3. Alternative (Property-Typ *URL-Präfix*): HTML-Tag. Das `<meta name="google-site-verification" content="...">`
+   kann über den Slot `head` des `BaseLayout` eingefügt werden; oder die HTML-Datei von Google nach `public/` legen.
+4. **Sitemaps** → `https://bjj-heidelberg.org/sitemap-index.xml` einreichen.
+5. Startseite per **URL-Prüfung** → „Indexierung beantragen“.
+6. Optional die alte Domain `bjjheidelberg.de` als eigene Property hinzufügen und die
+   **Adressänderung** auslösen (setzt den 301-Redirect voraus).
+
+---
+
 ## Deployment auf GitHub Pages
 
 Ein Workflow unter `.github/workflows/deploy.yml` baut und deployt die Seite bei

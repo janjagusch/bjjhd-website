@@ -47,8 +47,16 @@ function absolute(path: string): string {
   return new URL(withBase(path), Astro.site ?? Astro.url).href;
 }
 
+// GitHub Pages serves directory-style pages with a trailing slash (and
+// 301-redirects the slash-less form), so canonical/hreflang URLs use it too,
+// matching the <loc> entries in the sitemap.
+function page(path: string): string {
+  const href = absolute(path);
+  return /\.[a-z0-9]+$/i.test(href) || href.endsWith('/') ? href : `${href}/`;
+}
+
 const canonical = routeKey
-  ? absolute(routes[routeKey][lang])
+  ? page(routes[routeKey][lang])
   : Astro.url.href;
 
 // Absolute URL for the share thumbnail (crawlers require an absolute URL).
@@ -56,7 +64,7 @@ const ogImageUrl = absolute(ogImage);
 
 // hreflang alternates: one per locale, plus x-default pointing at the default.
 const alternates = routeKey && routeKey !== 'home'
-  ? locales.map((l) => ({ hreflang: l, href: absolute(routes[routeKey][l]) }))
+  ? locales.map((l) => ({ hreflang: l, href: page(routes[routeKey][l]) }))
   : [];
 ---
 
@@ -85,7 +93,7 @@ const alternates = routeKey && routeKey !== 'home'
         <link
           rel="alternate"
           hreflang="x-default"
-          href={absolute(routes[routeKey][defaultLocale])}
+          href={page(routes[routeKey][defaultLocale])}
         />
       )
     }
