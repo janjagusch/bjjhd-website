@@ -29,18 +29,20 @@ const bandItems = trainingSchedule.map((slot) => {
 <StructuredData />
 <Hero lang={lang} />
 
-<a class="band" href={homeAnchor(lang, 'training')} aria-label={t.schedule.caption}>
-  <ul class="container band__list">
+<div class="band">
+  <ul class="container band__list" aria-label={t.schedule.caption}>
     {
       bandItems.map((item) => (
         <li class="band__item">
-          {item.day} {item.start}
-          {item.label && <> {item.label}</>}
+          <a href={homeAnchor(lang, 'training')} class="band__link">
+            {item.day} {item.start}
+            {item.label && <> {item.label}</>}
+          </a>
         </li>
       ))
     }
   </ul>
-</a>
+</div>
 
 <!-- 0. What is BJJ? (intro + link to the beginner's guide) -->
 <section id="what" class="section">
@@ -237,9 +239,13 @@ const bandItems = trainingSchedule.map((slot) => {
     text-decoration: none;
     padding-block: var(--space-md);
   }
-  .band:hover {
+  .band__link {
     color: var(--color-text);
-    background-color: #cfe3d9;
+    text-decoration: none;
+  }
+  .band__link:hover {
+    color: var(--color-link-hover);
+    text-decoration: underline;
   }
   .band__list {
     list-style: none;
