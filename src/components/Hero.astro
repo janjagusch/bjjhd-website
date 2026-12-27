@@ -45,6 +45,7 @@ const smallPhoto = withBase('/images/home/daylight-training-small.webp');
     position: relative;
     isolation: isolate;
     min-height: max(430px, 50vw);
+    background: var(--color-text);
     color: var(--color-bg);
     --color-focus: var(--color-accent-on-dark);
   }
@@ -56,9 +57,9 @@ const smallPhoto = withBase('/images/home/daylight-training-small.webp');
     inset: 0;
     background: linear-gradient(
       180deg,
-      rgb(15 37 36 / 0.88),
-      rgb(15 37 36 / 0.74) 27%,
-      rgb(15 37 36 / 0.32) 51%,
+      color-mix(in srgb, var(--color-text) 88%, transparent),
+      color-mix(in srgb, var(--color-text) 82%, transparent) 27%,
+      color-mix(in srgb, var(--color-text) 32%, transparent) 51%,
       transparent 76%
     );
   }
