@@ -8,9 +8,9 @@ by impact — nothing else ranks meaningfully until the 🔴 items are done.
 - [x] **Fix the canonical domain** (now `https://bjj-heidelberg.org`, see README).  
   Original note: `astro.config.mjs` uses
       `site: 'https://janjagusch.github.io'` + `base: '/bjjhd-website'`, but the
-      real domain is `bjjheidelberg.de`. Set up the custom domain
-      (`public/CNAME` → `www.bjjheidelberg.de`), change to
-      `site: 'https://www.bjjheidelberg.de'`, and remove `base`. Everything
+      real domain is `bjj-heidelberg.org`. Set up the custom domain
+      (`public/CNAME` → `www.bjj-heidelberg.org`), change to
+      `site: 'https://www.bjj-heidelberg.org'`, and remove `base`. Everything
       below (sitemap, canonical, OG links) depends on this being correct.
 - [x] **Add structured data (JSON-LD).** `SportsActivityLocation` schema in
       `src/components/StructuredData.astro`, rendered on the homepage. Pulls

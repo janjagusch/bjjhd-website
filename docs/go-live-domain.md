@@ -1,8 +1,8 @@
-# Go-Live unter `bjjheidelberg.de` – Schritte außerhalb des Codes
+# Go-Live unter `bjj-heidelberg.org` – Schritte außerhalb des Codes
 
 Dieses Dokument beschreibt die manuellen Schritte, die **zusätzlich** zu den
 Code-Änderungen in diesem PR nötig sind, um die Website unter der eigenen Domain
-`bjjheidelberg.de` (Apex/Root-Domain als primäre Adresse) zu veröffentlichen.
+`bjj-heidelberg.org` (Apex/Root-Domain als primäre Adresse) zu veröffentlichen.
 
 Die Seite wird über **GitHub Pages** ausgeliefert (Workflow
 `.github/workflows/deploy.yml`).
@@ -11,15 +11,15 @@ Die Seite wird über **GitHub Pages** ausgeliefert (Workflow
 
 ## Was der Code bereits erledigt
 
-- `astro.config.mjs`: `site` steht auf `https://bjjheidelberg.de`, `base` wurde
+- `astro.config.mjs`: `site` steht auf `https://bjj-heidelberg.org`, `base` wurde
   entfernt (keine `/bjjhd-website`-Präfixe mehr in Links, Assets und Sitemap).
-- `public/CNAME` enthält `bjjheidelberg.de` und landet beim Build in `dist/`.
+- `public/CNAME` enthält `bjj-heidelberg.org` und landet beim Build in `dist/`.
 
 ---
 
 ## 1. DNS beim Domain-Registrar prüfen/bereinigen
 
-Zugriff auf die DNS-Verwaltung des Registrars, bei dem `bjjheidelberg.de`
+Zugriff auf die DNS-Verwaltung des Registrars, bei dem `bjj-heidelberg.org`
 registriert ist, wird benötigt.
 
 **Stand: DNS ist bereits weitgehend korrekt eingerichtet.** Es fehlt nur eine
@@ -58,8 +58,8 @@ Bereits gesetzt (behalten):
 CNAME   www   janjagusch.github.io.
 ```
 
-GitHub Pages leitet `www.bjjheidelberg.de` dann automatisch auf
-`bjjheidelberg.de` weiter.
+GitHub Pages leitet `www.bjj-heidelberg.org` dann automatisch auf
+`bjj-heidelberg.org` weiter.
 
 > Hinweis: Aktuelle GitHub-Pages-IP-Adressen ggf. in der
 > [GitHub-Dokumentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
@@ -72,7 +72,7 @@ GitHub Pages leitet `www.bjjheidelberg.de` dann automatisch auf
 Unter **Settings → Pages**:
 
 1. **Source**: „GitHub Actions“ (sollte bereits gesetzt sein).
-2. **Custom domain**: `bjjheidelberg.de` eintragen und speichern.
+2. **Custom domain**: `bjj-heidelberg.org` eintragen und speichern.
    GitHub prüft dann die DNS-Konfiguration.
 3. Nach erfolgreicher Zertifikatsausstellung **„Enforce HTTPS“** aktivieren.
 
@@ -84,8 +84,8 @@ Unter **Settings → Pages**:
    automatisch.
 2. DNS-Propagation abwarten (Minuten bis wenige Stunden).
 3. Aufrufen und prüfen:
-   - `https://bjjheidelberg.de` lädt korrekt.
-   - `https://www.bjjheidelberg.de` leitet auf die Apex-Domain weiter.
+   - `https://bjj-heidelberg.org` lädt korrekt.
+   - `https://www.bjj-heidelberg.org` leitet auf die Apex-Domain weiter.
    - Kein Rückverweis mehr auf `janjagusch.github.io/bjjhd-website`.
    - HTTPS ist aktiv (Schlosssymbol, gültiges Zertifikat).
 
@@ -97,7 +97,7 @@ Unter **Settings → Pages**:
 - [x] DNS: 4 AAAA-Records gesetzt
 - [x] DNS: CNAME `www` → `janjagusch.github.io.`
 - [ ] DNS: fremden A-Record `85.13.154.7` entfernt
-- [ ] GitHub Pages: Custom Domain `bjjheidelberg.de` eingetragen
+- [ ] GitHub Pages: Custom Domain `bjj-heidelberg.org` eingetragen
 - [ ] GitHub Pages: „Enforce HTTPS“ aktiviert
 - [ ] PR nach `main` gemergt, Deploy-Workflow erfolgreich
 - [ ] Live-Prüfung Apex, www-Redirect und HTTPS bestanden
