@@ -47,22 +47,24 @@
 }
 
 :root {
-  /* Wada 250 colors from the light logo and its companion palette. */
+  /* Wada 250 colors from the light logo. */
   --color-bg: #f6f1e7;
   --color-text: #0f2524;
   --color-accent: #086c60;
   --color-accent-on-dark: #00b49b;
   --color-action: #f15a30;
-  --color-nile-blue: #bce4e5;
 
-  --color-bg-elevated: color-mix(in srgb, var(--color-bg), var(--color-nile-blue) 40%);
+  --color-bg-elevated: color-mix(in srgb, var(--color-bg), var(--color-accent-on-dark) 22%);
   --color-surface: color-mix(in srgb, var(--color-bg), white 35%);
   --color-border: color-mix(in srgb, var(--color-bg), var(--color-text) 30%);
-  --color-border-on-dark: color-mix(in srgb, var(--color-text), var(--color-nile-blue) 34%);
-  --color-text-muted: color-mix(in srgb, var(--color-text), var(--color-bg) 22%);
+  --color-border-on-dark: color-mix(in srgb, var(--color-text), var(--color-accent-on-dark) 34%);
+  --color-text-muted-on-light: color-mix(in srgb, var(--color-text), var(--color-bg) 22%);
+  --color-text-muted: var(--color-text-muted-on-light);
   --color-heading: var(--color-text);
   --color-accent-hover: color-mix(in srgb, var(--color-accent), var(--color-text) 30%);
-  --color-accent-subtle: color-mix(in srgb, var(--color-bg), var(--color-accent) 10%);
+  --color-link: var(--color-accent);
+  --color-link-hover: var(--color-accent-hover);
+  --color-accent-subtle: var(--color-bg-elevated);
   --color-accent-contrast: var(--color-bg);
   --color-action-hover: color-mix(in srgb, var(--color-action), var(--color-bg) 20%);
   --color-focus: var(--color-accent);
@@ -179,14 +181,14 @@ p {
 }
 
 a {
-  color: var(--color-accent);
+  color: var(--color-link);
   text-decoration: underline;
   text-underline-offset: 0.24em;
   transition: color var(--transition);
 }
 
 a:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-link-hover);
 }
 
 ul,
@@ -250,6 +252,25 @@ ol {
 
 .section--alt {
   background-color: var(--color-bg-elevated);
+}
+
+.section--dark {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  --color-heading: var(--color-bg);
+  --color-text-muted: color-mix(in srgb, var(--color-bg), var(--color-text) 18%);
+  --color-link: var(--color-accent-on-dark);
+  --color-link-hover: var(--color-bg);
+  --color-focus: var(--color-accent-on-dark);
+}
+
+.section--dark .card {
+  color: var(--color-text);
+  --color-heading: var(--color-text);
+  --color-text-muted: var(--color-text-muted-on-light);
+  --color-link: var(--color-accent);
+  --color-link-hover: var(--color-accent-hover);
+  --color-focus: var(--color-accent);
 }
 
 .section__eyebrow {

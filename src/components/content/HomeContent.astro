@@ -22,7 +22,7 @@ const de = lang === 'de';
 <StructuredData />
 <Hero lang={lang} />
 
-<section class="training-overview" id="training" aria-labelledby="training-times-title">
+<section class="section--dark training-overview" id="training" aria-labelledby="training-times-title">
   <div class="container container--wide training-overview__inner">
     <h2 id="training-times-title">{de ? 'Trainingszeiten' : 'Training times'}</h2>
     {trainingSchedule.map((slot) => (
@@ -60,7 +60,7 @@ const de = lang === 'de';
   </div>
 </section>
 
-<section class="section--alt club" id="club" aria-labelledby="club-title">
+<section class="section--dark club" id="club" aria-labelledby="club-title">
   <div class="container container--wide club__inner">
     <div>
       <h2 id="club-title">{club.name}</h2>
@@ -112,7 +112,7 @@ const de = lang === 'de';
 </section>
 
 <!-- 3. Location -->
-<section id="location" class="section venue">
+<section id="location" class="section section--dark">
   <div class="container">
     <h2>{t.locationHeading}</h2>
     <p class="section__intro">{t.locationIntro}</p>
@@ -169,7 +169,7 @@ const de = lang === 'de';
 </section>
 
 <!-- 5. Prices -->
-<section id="prices" class="section section--alt">
+<section id="prices" class="section section--dark">
   <div class="container">
     <h2>{t.pricesHeading}</h2>
     <div class="grid grid--3" style="margin-top: var(--space-xl);">
@@ -227,11 +227,6 @@ const de = lang === 'de';
 </section>
 
 <style>
-  .training-overview {
-    background: var(--color-text);
-    color: var(--color-bg);
-  }
-
   .training-overview__inner {
     display: grid;
     grid-template-columns: minmax(195px, 1.3fr) repeat(3, 1fr);
@@ -385,10 +380,6 @@ const de = lang === 'de';
     font-style: normal;
     line-height: var(--lh-base);
     color: var(--color-text);
-  }
-
-  .venue {
-    background: var(--color-nile-blue);
   }
 
   .venue-info {
