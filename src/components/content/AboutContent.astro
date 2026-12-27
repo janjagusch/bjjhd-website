@@ -82,12 +82,14 @@ const t = ui[lang];
     margin-top: var(--space-xl);
     padding: 0;
     overflow: hidden;
+    border-radius: 0;
     display: grid;
     align-items: stretch;
   }
   @media (min-width: 760px) {
     .head-coach {
       grid-template-columns: 440px 1fr;
+      border-radius: var(--radius-md);
     }
   }
   .head-coach__photo {
@@ -103,7 +105,6 @@ const t = ui[lang];
     .head-coach__photo {
       width: calc(100% - 2 * var(--space-lg));
       margin: var(--space-lg) 0 var(--space-lg) var(--space-lg);
-      border-radius: var(--radius-md);
     }
   }
   .head-coach__body {
