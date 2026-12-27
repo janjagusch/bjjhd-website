@@ -110,7 +110,6 @@ interface UI {
   // Schedule
   schedule: ScheduleStrings;
   weekdays: Record<string, string>;
-  weekdaysShort: Record<string, string>;
   // Footer
   footerContact: string;
   footerLegal: string;
@@ -184,7 +183,6 @@ export const ui: Record<Locale, UI> = {
       saturday: 'Samstag',
       sunday: 'Sonntag',
     },
-    weekdaysShort: { monday: 'Mo', tuesday: 'Di', wednesday: 'Mi', thursday: 'Do', friday: 'Fr', saturday: 'Sa', sunday: 'So' },
     footerContact: 'Kontakt',
     footerLegal: 'Rechtliches',
     footerImpressum: 'Impressum',
@@ -255,7 +253,6 @@ export const ui: Record<Locale, UI> = {
       saturday: 'Saturday',
       sunday: 'Sunday',
     },
-    weekdaysShort: { monday: 'Mon', tuesday: 'Tue', wednesday: 'Wed', thursday: 'Thu', friday: 'Fri', saturday: 'Sat', sunday: 'Sun' },
     footerContact: 'Contact',
     footerLegal: 'Legal',
     footerImpressum: 'Impressum',

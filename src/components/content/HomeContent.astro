@@ -4,7 +4,7 @@ import TrainingSchedule from '../TrainingSchedule.astro';
 import CampaiSignup from '../CampaiSignup.astro';
 import VenueMap from '../VenueMap.astro';
 import StructuredData from '../StructuredData.astro';
-import { campai, contact, pricing, trainingSchedule } from '../../config';
+import { campai, contact, pricing } from '../../config';
 import { withBase } from '../../utils/withBase';
 import { ui, routes, homeAnchor, defaultLocale } from '../../i18n';
 import type { Locale } from '../../i18n';
@@ -16,33 +16,10 @@ interface Props {
 const { lang = defaultLocale } = Astro.props;
 const t = ui[lang];
 const de = lang === 'de';
-
-// Compact schedule band, derived from the single source of truth.
-const bandItems = trainingSchedule.map((slot) => {
-  const day = t.weekdaysShort[slot.day.toLowerCase()] ?? slot.day;
-  const start = slot.time.split(/\s|–|-/)[0];
-  const label = slot.title.en === 'Open Mat' ? slot.title[lang] : '';
-  return { day, start, label };
-});
 ---
 
 <StructuredData />
 <Hero lang={lang} />
-
-<div class="band">
-  <ul class="container band__list" aria-label={t.schedule.caption}>
-    {
-      bandItems.map((item) => (
-        <li class="band__item">
-          <a href={homeAnchor(lang, 'training')} class="band__link">
-            {item.day} {item.start}
-            {item.label && <> {item.label}</>}
-          </a>
-        </li>
-      ))
-    }
-  </ul>
-</div>
 
 <!-- 0. What is BJJ? (intro + link to the beginner's guide) -->
 <section id="what" class="section">
@@ -230,47 +207,6 @@ const bandItems = trainingSchedule.map((slot) => {
 </section>
 
 <style>
-  /* --- Schedule band --- */
-  .band {
-    display: block;
-    background-color: var(--color-bg-elevated);
-    border-top: 2px solid var(--color-rule-accent);
-    color: var(--color-text);
-    text-decoration: none;
-    padding-block: var(--space-md);
-  }
-  .band__link {
-    color: var(--color-text);
-    text-decoration: none;
-  }
-  .band__link:hover {
-    color: var(--color-link-hover);
-    text-decoration: underline;
-  }
-  .band__list {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0 var(--space-md);
-    margin-inline: auto;
-    padding-block: 0;
-    font-weight: 600;
-  }
-  .band__item + .band__item::before {
-    content: '/';
-    margin-right: var(--space-md);
-  }
-  @media (max-width: 520px) {
-    .band__list {
-      flex-direction: column;
-      align-items: center;
-    }
-    .band__item + .band__item::before {
-      content: none;
-    }
-  }
-
   .price {
     text-align: center;
   }
