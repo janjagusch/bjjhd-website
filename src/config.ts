@@ -245,8 +245,8 @@ export const heroImage = {
   width: 2048,
   height: 1536,
   alt: {
-    de: 'Vier Mitglieder von BJJ Heidelberg sitzen lächelnd im Gi nebeneinander auf der Matte',
-    en: 'Four BJJ Heidelberg members in gis sitting side by side on the mat, smiling',
+    de: 'Trainingsgruppe von BJJ Heidelberg auf der Matte',
+    en: 'BJJ Heidelberg training group on the mat',
   } satisfies Localized,
 };
 
@@ -382,9 +382,6 @@ export const beginnersCourse = {
   /** Second session: payment is due by this day. */
   secondClassDate: { de: '29. Oktober 2026', en: '29 October 2026' } satisfies Localized,
   endDate: { de: '10. Dezember 2026', en: '10 December 2026' } satisfies Localized,
-  /** Last session as an ISO date. The course counts as active until the end
-   *  of this day (Europe/Berlin); used to decide whether to promote it. */
-  endIso: '2026-12-10',
   /** Fee for the rest of the course, due only if you continue after the
    *  free first session. */
   price: '60 €',
@@ -702,9 +699,3 @@ export const guidelines: GuidelineGroup[] = [
     ],
   },
 ];
-
-/** True while the beginners course has not yet finished. Evaluated at build time. */
-export function isBeginnersCourseActive(now: Date = new Date()): boolean {
-  const end = new Date(`${beginnersCourse.endIso}T23:59:59+01:00`);
-  return now.getTime() <= end.getTime();
-}
