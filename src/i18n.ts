@@ -55,6 +55,7 @@ interface NavStrings {
   prices: string;
   rules: string;
   signup: string;
+  home: string;
 }
 
 interface ScheduleStrings {
@@ -70,6 +71,7 @@ interface UI {
   nav: NavStrings;
   ctaTrial: string;
   ctaMember: string;
+  menuLabel: string;
   skip: string;
   mainNav: string;
   openMenu: string;
@@ -125,9 +127,11 @@ export const ui: Record<Locale, UI> = {
       prices: 'Preise',
       rules: 'Regeln',
       signup: 'Mitglied werden',
+      home: 'Startseite',
     },
     ctaTrial: 'Probetraining buchen',
     ctaMember: 'Mitglied werden',
+    menuLabel: 'Menü',
     skip: 'Zum Inhalt springen',
     mainNav: 'Hauptnavigation',
     openMenu: 'Menü öffnen',
@@ -193,9 +197,11 @@ export const ui: Record<Locale, UI> = {
       prices: 'Prices',
       rules: 'Rules',
       signup: 'Sign up',
+      home: 'Home',
     },
     ctaTrial: 'Book free trial class',
     ctaMember: 'Become a member',
+    menuLabel: 'Menu',
     skip: 'Skip to content',
     mainNav: 'Main navigation',
     openMenu: 'Open menu',
