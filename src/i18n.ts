@@ -49,12 +49,11 @@ export function homeAnchor(lang: Locale, id: string): string {
 
 // === UI strings ===========================================================
 interface NavStrings {
-  about: string;
+  home: string;
   training: string;
-  location: string;
+  beginners: string;
+  about: string;
   prices: string;
-  rules: string;
-  signup: string;
 }
 
 interface ScheduleStrings {
@@ -70,6 +69,16 @@ interface UI {
   nav: NavStrings;
   ctaTrial: string;
   ctaMember: string;
+  ctaTrialFree: string;
+  ctaTimes: string;
+  menuLabel: string;
+  // Hero
+  heroEyebrow: string;
+  heroTitle: string;
+  heroIntro: string;
+  // Schedule band
+  bandLabel: string;
+  bandLink: string;
   skip: string;
   mainNav: string;
   openMenu: string;
@@ -108,6 +117,7 @@ interface UI {
   // Schedule
   schedule: ScheduleStrings;
   weekdays: Record<string, string>;
+  weekdaysShort: Record<string, string>;
   // Footer
   footerContact: string;
   footerLegal: string;
@@ -119,15 +129,22 @@ interface UI {
 export const ui: Record<Locale, UI> = {
   de: {
     nav: {
-      about: 'Über uns',
+      home: 'Startseite',
       training: 'Training',
-      location: 'Ort',
+      beginners: 'Einstieg',
+      about: 'Über uns',
       prices: 'Preise',
-      rules: 'Regeln',
-      signup: 'Mitglied werden',
     },
     ctaTrial: 'Probetraining buchen',
     ctaMember: 'Mitglied werden',
+    ctaTrialFree: 'Kostenloses Probetraining',
+    ctaTimes: 'Trainingszeiten ansehen',
+    menuLabel: 'Menü',
+    heroEyebrow: 'Brazilian Jiu-Jitsu in Heidelberg',
+    heroTitle: 'Zusammen auf die Matte.',
+    heroIntro: 'Gi-Training im Verein. Einstieg ab 16.',
+    bandLabel: 'Trainingszeiten',
+    bandLink: 'Alle Zeiten und Räume',
     skip: 'Zum Inhalt springen',
     mainNav: 'Hauptnavigation',
     openMenu: 'Menü öffnen',
@@ -179,6 +196,15 @@ export const ui: Record<Locale, UI> = {
       saturday: 'Samstag',
       sunday: 'Sonntag',
     },
+    weekdaysShort: {
+      monday: 'Mo',
+      tuesday: 'Di',
+      wednesday: 'Mi',
+      thursday: 'Do',
+      friday: 'Fr',
+      saturday: 'Sa',
+      sunday: 'So',
+    },
     footerContact: 'Kontakt',
     footerLegal: 'Rechtliches',
     footerImpressum: 'Impressum',
@@ -187,15 +213,22 @@ export const ui: Record<Locale, UI> = {
   },
   en: {
     nav: {
-      about: 'About',
+      home: 'Home',
       training: 'Training',
-      location: 'Location',
+      beginners: 'Getting started',
+      about: 'About',
       prices: 'Prices',
-      rules: 'Rules',
-      signup: 'Sign up',
     },
     ctaTrial: 'Book free trial class',
     ctaMember: 'Become a member',
+    ctaTrialFree: 'Book a free trial class',
+    ctaTimes: 'View training times',
+    menuLabel: 'Menu',
+    heroEyebrow: 'Brazilian Jiu-Jitsu in Heidelberg',
+    heroTitle: 'See you on the mats.',
+    heroIntro: 'Train in the gi with our club. Ages 16 and up.',
+    bandLabel: 'Training times',
+    bandLink: 'All times and rooms',
     skip: 'Skip to content',
     mainNav: 'Main navigation',
     openMenu: 'Open menu',
@@ -247,6 +280,15 @@ export const ui: Record<Locale, UI> = {
       saturday: 'Saturday',
       sunday: 'Sunday',
     },
+    weekdaysShort: {
+      monday: 'Mon',
+      tuesday: 'Tue',
+      wednesday: 'Wed',
+      thursday: 'Thu',
+      friday: 'Fri',
+      saturday: 'Sat',
+      sunday: 'Sun',
+    },
     footerContact: 'Contact',
     footerLegal: 'Legal',
     footerImpressum: 'Impressum',
@@ -255,14 +297,13 @@ export const ui: Record<Locale, UI> = {
   },
 };
 
-/** Header navigation items for a locale. */
+/** Header navigation items for a locale (Home is added by the header on interior pages). */
 export function getNav(lang: Locale) {
+  const n = ui[lang].nav;
   return [
-    { label: ui[lang].nav.about, href: routes.about[lang] },
-    { label: ui[lang].nav.training, href: homeAnchor(lang, 'training') },
-    { label: ui[lang].nav.location, href: homeAnchor(lang, 'location') },
-    { label: ui[lang].nav.prices, href: homeAnchor(lang, 'prices') },
-    { label: ui[lang].nav.rules, href: routes.rules[lang] },
-    { label: ui[lang].nav.signup, href: routes.signup[lang] },
+    { label: n.training, href: homeAnchor(lang, 'training') },
+    { label: n.beginners, href: routes.beginners[lang] },
+    { label: n.about, href: routes.about[lang] },
+    { label: n.prices, href: homeAnchor(lang, 'prices') },
   ];
 }
