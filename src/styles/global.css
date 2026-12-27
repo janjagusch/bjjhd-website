@@ -236,7 +236,8 @@ ol {
 }
 
 .section--alt {
-  background-color: var(--color-bg-elevated);
+  /* Same paper canvas; sections are separated by a thin rule. */
+  background-color: var(--color-bg);
 }
 
 .section__eyebrow {
