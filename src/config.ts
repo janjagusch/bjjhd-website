@@ -78,8 +78,8 @@ export const club = {
   // Default thumbnail shown when a page URL is shared on social media / chat.
   // Path relative to /public. For best results use a 1200×630 PNG or JPG
   // (SVG is NOT supported by most link-preview crawlers).
-  ogImage: '/images/og-image.jpg',
-  ogImageAlt: 'BJJ Heidelberg – Brazilian Jiu-Jitsu',
+  ogImage: '/images/bjj-heidelberg-group-preview.jpg',
+  ogImageAlt: 'Gruppenfoto von BJJ Heidelberg auf der Trainingsmatte',
 };
 
 // === Contact details ======================================================
