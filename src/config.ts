@@ -347,7 +347,10 @@ export const beginnersCourse = {
   weekday: { de: 'Donnerstag', en: 'Thursday' } satisfies Localized,
   time: '18:00',
   startDate: { de: '21. Januar 2027', en: '21 January 2027' } satisfies Localized,
-  paymentDeadline: { de: '28. Januar 2027', en: '28 January 2027' } satisfies Localized,
+  bookingDeadline: {
+    de: '18. Februar 2027 um 18:00 Uhr',
+    en: '18 February 2027 at 18:00',
+  } satisfies Localized,
   endDate: { de: '11. März 2027', en: '11 March 2027' } satisfies Localized,
   /** Fee for the rest of the course, due only if you continue after the
    *  free first session. */
