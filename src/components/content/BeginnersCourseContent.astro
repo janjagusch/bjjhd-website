@@ -12,11 +12,6 @@
  * --fs-600 for section headings.
  */
 import CampaiSignup from '../CampaiSignup.astro';
-import { Picture } from 'astro:assets';
-import drillingImage from '../../assets/beginners/drilling.jpg';
-import instructionImage from '../../assets/beginners/instruction.jpg';
-import partnersImage from '../../assets/beginners/partners.jpg';
-import openMatImage from '../../assets/beginners/open-mat.jpg';
 import { beginnersCourse, campai, contact } from '../../config';
 import { withBase } from '../../utils/withBase';
 import { routes, homeAnchor, defaultLocale } from '../../i18n';
@@ -54,25 +49,33 @@ const icons = {
 
 const gallery = [
   {
-    image: instructionImage,
+    src: '/images/home/instruction.webp',
+    width: 920,
+    height: 613,
     alt: de
-      ? 'Zwei Trainingspartner üben eine Technik aus der Guard, im Hintergrund weitere Teilnehmer'
-      : 'Two training partners drilling a technique from the guard, with more participants in the background',
+      ? 'Ein Trainer begleitet die Gruppe bei einer Übung auf der Matte.'
+      : 'An instructor guides the group through a drill on the mat.',
   },
   {
-    image: partnersImage,
+    src: '/images/beginners/partner-drill.webp',
+    width: 920,
+    height: 690,
     alt: de
-      ? 'Zwei lachende Trainingspartner auf der Matte'
-      : 'Two laughing training partners on the mat',
+      ? 'Zwei Trainingspartner üben einen Bewegungsablauf am Boden.'
+      : 'Two training partners practice a ground technique.',
   },
   {
-    image: openMatImage,
+    src: '/images/beginners/club-selfie.webp',
+    width: 920,
+    height: 690,
     alt: de
-      ? 'Mehrere Paare trainieren gleichzeitig auf der Matte im Athleticon'
-      : 'Several pairs training at the same time on the mat in the Athleticon',
+      ? 'Drei Vereinsmitglieder in unterschiedlichen Gis lächeln für ein Spiegelselfie.'
+      : 'Three club members in different gis smile for a mirror selfie.',
   },
 ];
 
+const leadPhoto = withBase('/images/home/daylight-training.webp');
+const smallLeadPhoto = withBase('/images/home/daylight-training-small.webp');
 const address = `${contact.venue}, ${c.room}, ${contact.venueStreet}, ${contact.venueZip} ${contact.venueCity}`;
 
 const facts = de
@@ -147,8 +150,7 @@ const facts = de
 <section class="section">
   <div class="container">
     <p class="eyebrow">
-      {de ? 'Anfängerkurs' : 'Beginners course'}
-      {c.startDate[lang].split(' ').slice(-1)}
+      {de ? 'Anfängerkurs' : 'Beginners course'} · {c.startDate[lang]}
     </p>
     <h1>
       {
@@ -192,17 +194,16 @@ const facts = de
     </p>
 
     <figure class="lead">
-      <Picture
-        src={drillingImage}
-        alt={
-          de
-            ? 'Zwei Trainingspartner im Gi üben eine Position am Boden im Athleticon'
-            : 'Two training partners in the Gi working a ground position in the Athleticon'
-        }
-        widths={[640, 960, 1360, 2048]}
-        sizes="(min-width: 1100px) 1040px, 100vw"
-        formats={['avif', 'webp']}
-        loading="eager"
+      <img
+        src={leadPhoto}
+        srcset={`${smallLeadPhoto} 800w, ${leadPhoto} 1760w`}
+        sizes="(min-width: 1100px) 1060px, calc(100vw - 40px)"
+        width="1760"
+        height="1320"
+        fetchpriority="high"
+        alt={de
+          ? 'Drei Paare trainieren auf rot-blauen Matten in einer Halle mit großen Fenstern.'
+          : 'Three pairs train on red and blue mats in a gym with large windows.'}
       />
     </figure>
 
@@ -255,13 +256,13 @@ const facts = de
       {
         gallery.map((item) => (
           <li>
-            <Picture
-              src={item.image}
+            <img
+              src={withBase(item.src)}
               alt={item.alt}
-              widths={[480, 720, 1080]}
-              sizes="(min-width: 900px) 33vw, 100vw"
-              formats={['avif', 'webp']}
+              width={item.width}
+              height={item.height}
               loading="lazy"
+              decoding="async"
             />
           </li>
         ))
@@ -311,11 +312,6 @@ const facts = de
               Einverständniserklärung einer/eines Erziehungsberechtigten.
             </li>
             <li>
-              Die Teilnahme erfolgt auf eigene Gefahr. Bitte kläre vor
-              Kursbeginn mit einem Arzt/einer Ärztin, ob du sportlich
-              uneingeschränkt belastbar bist.
-            </li>
-            <li>
               Die erste Einheit ist kostenlos und unverbindlich. Wenn du danach
               weitermachen möchtest, beträgt der Kursbeitrag {c.price} für den
               gesamten Kurs. Die Zahlungsdetails bekommst du von uns.
@@ -336,11 +332,6 @@ const facts = de
             <li>
               Minimum age: 16. Minors need the written consent of a legal
               guardian.
-            </li>
-            <li>
-              Participation is at your own risk. Please check with a doctor
-              before the course starts whether you are fit to train without
-              restrictions.
             </li>
             <li>
               Your first session is free and without obligation. If you decide
@@ -390,12 +381,12 @@ const facts = de
     box-shadow: var(--shadow-md);
   }
 
-  .lead :global(img) {
+  .lead img {
     display: block;
     width: 100%;
     height: clamp(240px, 38vw, 460px);
     object-fit: cover;
-    object-position: center 40%;
+    object-position: center 72%;
   }
 
   .more,
@@ -487,7 +478,7 @@ const facts = de
     }
   }
 
-  .gallery :global(img) {
+  .gallery img {
     display: block;
     width: 100%;
     aspect-ratio: 4 / 3;

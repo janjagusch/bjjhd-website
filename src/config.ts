@@ -321,10 +321,15 @@ export const pricing: PriceItem[] = [
 ];
 
 // === Campai application forms =============================================
+// Deadline for the October 2026 course linked to the checkout events below.
+export const beginnersTicketPaymentDeadline = {
+  de: '29. Oktober 2026',
+  en: '29 October 2026',
+} satisfies Localized;
+
 /**
- * Sessions of the beginners course (Thursdays, 18:00 Europe/Berlin), each a
- * Campai event. `start` is a UTC instant: 18:00 CET (UTC+1) is 17:00Z.
- * Sessions 1 and 2 (22.10., 29.10.) are over and not listed.
+ * Campai checkout events for the October 2026 course (Thursdays at
+ * 18:00 Europe/Berlin). Times below are UTC. Sessions 1 and 2 are omitted.
  */
 export const beginnersTicketSessions = [
   { start: '2026-11-05T17:00:00Z', id: '6ab2660b1bdd63520e9d1770' },
@@ -362,10 +367,8 @@ export const beginnersCourse = {
   classes: 8,
   weekday: { de: 'Donnerstag', en: 'Thursday' } satisfies Localized,
   time: '18:00',
-  startDate: { de: '22. Oktober 2026', en: '22 October 2026' } satisfies Localized,
-  /** Second session: payment is due by this day. */
-  secondClassDate: { de: '29. Oktober 2026', en: '29 October 2026' } satisfies Localized,
-  endDate: { de: '10. Dezember 2026', en: '10 December 2026' } satisfies Localized,
+  startDate: { de: '21. Januar 2027', en: '21 January 2027' } satisfies Localized,
+  endDate: { de: '11. März 2027', en: '11 March 2027' } satisfies Localized,
   /** Fee for the rest of the course, due only if you continue after the
    *  free first session. */
   price: '60 €',
