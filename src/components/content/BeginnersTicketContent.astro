@@ -7,7 +7,7 @@
  * (`campai.beginnersTicketSrc` in src/config.ts).
  */
 import CampaiSignup from '../CampaiSignup.astro';
-import { beginnersCourse as c, beginnersTicketSessions, campai } from '../../config';
+import { beginnersTicketPaymentDeadline, beginnersTicketSessions, campai } from '../../config';
 import { defaultLocale } from '../../i18n';
 import type { Locale } from '../../i18n';
 
@@ -38,7 +38,7 @@ const ticketSrc = eventBase + nextSession(Date.now()).id;
           </p>
           <p>
             Bitte überweise den Betrag spätestens bis zum zweiten Kurstermin
-            am {c.secondClassDate.de}.
+            am {beginnersTicketPaymentDeadline.de}.
           </p>
         </div>
       ) : (
@@ -48,7 +48,7 @@ const ticketSrc = eventBase + nextSession(Date.now()).id;
           </p>
           <p>
             Please wire the money by the day of the second class,
-            {c.secondClassDate.en}, at the latest.
+            {beginnersTicketPaymentDeadline.en}, at the latest.
           </p>
         </div>
       )
