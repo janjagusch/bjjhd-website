@@ -321,25 +321,6 @@ export const pricing: PriceItem[] = [
 ];
 
 // === Campai application forms =============================================
-// Deadline for the October 2026 course linked to the checkout events below.
-export const beginnersTicketPaymentDeadline = {
-  de: '29. Oktober 2026',
-  en: '29 October 2026',
-} satisfies Localized;
-
-/**
- * Campai checkout events for the October 2026 course (Thursdays at
- * 18:00 Europe/Berlin). Times below are UTC. Sessions 1 and 2 are omitted.
- */
-export const beginnersTicketSessions = [
-  { start: '2026-11-05T17:00:00Z', id: '6ab2660b1bdd63520e9d1770' },
-  { start: '2026-11-12T17:00:00Z', id: '6ab2660b1bdd63520e9d1771' },
-  { start: '2026-11-19T17:00:00Z', id: '6ab2660b1bdd63520e9d1772' },
-  { start: '2026-11-26T17:00:00Z', id: '6ab2660b1bdd63520e9d1773' },
-  { start: '2026-12-03T17:00:00Z', id: '6ab2660b1bdd63520e9d1774' },
-  { start: '2026-12-10T17:00:00Z', id: '6ab2660b1bdd63520e9d1775' },
-];
-
 export const campai = {
   scriptSrc: 'https://app.campai.com/scripts/embeddable.js',
   // Free trial class registration – the primary call to action.
@@ -351,11 +332,9 @@ export const campai = {
   // Registration form for the beginners course (signup only, no payment).
   beginnersCourseSrc:
     'https://app.campai.com/em/a3f04/applications/6abf8fe5f4fcc9b0e43d9ddd',
-  // Ticket checkout for the beginners course (series ESnwjB0VUR). Booking any
-  // session gives the full-course ticket, so the page embeds the next session
-  // that has not started yet (see `beginnersTicketSessions`).
+  // One checkout for the full January 2027 beginners course.
   beginnersTicketSrc:
-    'https://app.campai.com/em/a3f04/events/6ab2660b1bdd63520e9d1775',
+    'https://app.campai.com/em/a3f04/events/6b338467c55680da24c9d44e',
   // Ticket checkout for instructed classes (non-members, after the trial).
   ticketsSrc:
     'https://app.campai.com/em/a3f04/events/6ab695e169253fe02a1d7677/checkout',
@@ -368,6 +347,7 @@ export const beginnersCourse = {
   weekday: { de: 'Donnerstag', en: 'Thursday' } satisfies Localized,
   time: '18:00',
   startDate: { de: '21. Januar 2027', en: '21 January 2027' } satisfies Localized,
+  paymentDeadline: { de: '28. Januar 2027', en: '28 January 2027' } satisfies Localized,
   endDate: { de: '11. März 2027', en: '11 March 2027' } satisfies Localized,
   /** Fee for the rest of the course, due only if you continue after the
    *  free first session. */
