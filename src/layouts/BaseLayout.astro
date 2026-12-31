@@ -57,7 +57,7 @@ function page(path: string): string {
 
 const canonical = routeKey
   ? page(routes[routeKey][lang])
-  : Astro.url.href;
+  : page(Astro.url.pathname);
 
 // Absolute URL for the share thumbnail (crawlers require an absolute URL).
 const ogImageUrl = absolute(ogImage);
