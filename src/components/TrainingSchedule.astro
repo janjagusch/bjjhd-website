@@ -1,16 +1,9 @@
 ---
 import { trainingSchedule } from '../config';
-import { ui, defaultLocale, homeAnchor } from '../i18n';
-import type { Locale } from '../i18n';
+import { ui, homeAnchor } from '../i18n';
+const t = ui;
 
-interface Props {
-  lang?: Locale;
-}
-
-const { lang = defaultLocale } = Astro.props;
-const t = ui[lang];
-
-// Localized weekday label from the canonical English `day` field.
+// German weekday label from the canonical English `day` field.
 const dayLabel = (day: string) =>
   t.weekdays[day.toLowerCase()] ?? day;
 ---
@@ -33,12 +26,12 @@ const dayLabel = (day: string) =>
             <th scope="row" data-label={t.schedule.day}>{dayLabel(slot.day)}</th>
             <td data-label={t.schedule.time}>{slot.time}</td>
             <td data-label={t.schedule.class}>
-              {slot.title[lang]}
+              {slot.title}
               {slot.level && (
-                <span class="schedule__level">{slot.level[lang]}</span>
+                <span class="schedule__level">{slot.level}</span>
               )}
               {slot.note && (
-                <span class="schedule__note">{slot.note[lang]}</span>
+                <span class="schedule__note">{slot.note}</span>
               )}
             </td>
             <td data-label={t.schedule.room}>
@@ -47,7 +40,7 @@ const dayLabel = (day: string) =>
                   {slot.room}{'\u00a0↗'}
                 </a>
               ) : (
-                <a href={homeAnchor(lang, 'location')} title={t.schedule.roomOnMap}>
+                <a href={homeAnchor('location')} title={t.schedule.roomOnMap}>
                   {slot.room}
                 </a>
               )}

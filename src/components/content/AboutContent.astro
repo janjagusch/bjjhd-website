@@ -2,15 +2,8 @@
 import CoachCard from '../CoachCard.astro';
 import { about, coaches, headCoach } from '../../config';
 import { withBase } from '../../utils/withBase';
-import { ui, defaultLocale } from '../../i18n';
-import type { Locale } from '../../i18n';
-
-interface Props {
-  lang?: Locale;
-}
-
-const { lang = defaultLocale } = Astro.props;
-const t = ui[lang];
+import { ui } from '../../i18n';
+const t = ui;
 ---
 
 <section class="section about-section">
@@ -18,7 +11,7 @@ const t = ui[lang];
     <div class="about">
       <h1>{t.aboutHeading}</h1>
       <div class="about__intro">
-        {about.paragraphs.map((p) => <p>{p[lang]}</p>)}
+        {about.paragraphs.map((p) => <p>{p}</p>)}
       </div>
     </div>
   </div>
@@ -32,7 +25,7 @@ const t = ui[lang];
       <img
         class="head-coach__photo"
         src={withBase(headCoach.photo)}
-        alt={headCoach.photoAlt[lang]}
+        alt={headCoach.photoAlt}
         width="320"
         height="320"
         loading="lazy"
@@ -41,19 +34,19 @@ const t = ui[lang];
       <div class="head-coach__body">
         <h3 class="head-coach__name">{headCoach.name}</h3>
         <p class="head-coach__meta">
-          <span>{headCoach.role[lang]}</span>
-          <span class="head-coach__belt">{headCoach.belt[lang]}</span>
+          <span>{headCoach.role}</span>
+          <span class="head-coach__belt">{headCoach.belt}</span>
         </p>
         {
           headCoach.paragraphs.map((p) => (
-            <p class="head-coach__text">{p[lang]}</p>
+            <p class="head-coach__text">{p}</p>
           ))
         }
       </div>
     </article>
 
     <div class="grid grid--3 co-trainers">
-      {coaches.map((coach) => <CoachCard coach={coach} lang={lang} />)}
+      {coaches.map((coach) => <CoachCard coach={coach} />)}
     </div>
   </div>
 </section>

@@ -8,55 +8,27 @@
  */
 import CampaiSignup from '../CampaiSignup.astro';
 import { beginnersCourse, campai } from '../../config';
-import { defaultLocale } from '../../i18n';
-import type { Locale } from '../../i18n';
-
-interface Props {
-  lang?: Locale;
-}
-
-const { lang = defaultLocale } = Astro.props;
-const de = lang === 'de';
 ---
 
 <section class="section">
   <div class="container">
-    <h1>{de ? 'Ticket für den Anfängerkurs' : 'Beginners course ticket'}</h1>
-    {
-      de ? (
-        <div class="section__intro">
-          <p>
-            Das Ticket für den gesamten Anfängerkurs vom {beginnersCourse.startDate.de}
-            bis zum {beginnersCourse.endDate.de} kostet {beginnersCourse.price}.
-            Die erste Einheit ist kostenlos.
-          </p>
-          <p>
-            Du kannst dein Ticket bis zum {beginnersCourse.bookingDeadline.de} buchen.
-          </p>
-        </div>
-      ) : (
-        <div class="section__intro">
-          <p>
-            A ticket for the full beginners course from {beginnersCourse.startDate.en}
-            to {beginnersCourse.endDate.en} costs {beginnersCourse.price}.
-            The first session is free.
-          </p>
-          <p>
-            You can book your ticket until {beginnersCourse.bookingDeadline.en}.
-          </p>
-        </div>
-      )
-    }
+    <h1>Ticket für den Anfängerkurs</h1>
+    <div class="section__intro">
+      <p>
+        Das Ticket für den gesamten Anfängerkurs vom {beginnersCourse.startDate}
+        bis zum {beginnersCourse.endDate} kostet {beginnersCourse.price}.
+        Die erste Einheit ist kostenlos.
+      </p>
+      <p>
+        Du kannst dein Ticket bis zum {beginnersCourse.bookingDeadline} buchen.
+      </p>
+    </div>
+
 
     <div class="checkout">
       <CampaiSignup
         src={campai.beginnersTicketSrc}
-        lang={lang}
-        title={
-          de
-            ? 'Ticketkauf Anfängerkurs (bereitgestellt von Campai)'
-            : 'Beginners course ticket purchase (provided by Campai)'
-        }
+        title="Ticketkauf Anfängerkurs (bereitgestellt von Campai)"
       />
     </div>
   </div>

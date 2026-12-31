@@ -1,14 +1,7 @@
 ---
 import { withBase } from '../../utils/withBase';
-import { ui, routes, defaultLocale } from '../../i18n';
-import type { Locale } from '../../i18n';
-
-interface Props {
-  lang?: Locale;
-}
-
-const { lang = defaultLocale } = Astro.props;
-const t = ui[lang];
+import { ui, routes } from '../../i18n';
+const t = ui;
 ---
 
 <section class="section">
@@ -17,7 +10,7 @@ const t = ui[lang];
     <h1>{t.confirmationHeading}</h1>
     <p class="section__intro">{t.confirmationBody}</p>
     <p style="margin-top: var(--space-xl);">
-      <a href={withBase(routes.home[lang])} class="btn btn--primary"
+      <a href={withBase(routes.home)} class="btn btn--primary"
         >{t.confirmationBack}</a
       >
     </p>

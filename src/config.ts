@@ -6,8 +6,6 @@
  *   prices live here so you rarely have to touch the components.
  */
 
-import type { Localized } from './i18n';
-
 export interface NavLink {
   label: string;
   href: string;
@@ -18,11 +16,11 @@ export interface TrainingSlot {
    *  and to look up the localized label. */
   day: string;
   time: string;
-  title: Localized;
+  title: string;
   /** Optional skill-level tag (e.g. "All levels"). Omit to hide the tag. */
-  level?: Localized;
+  level?: string;
   /** Optional note shown alongside the slot (e.g. "Starts in September"). */
-  note?: Localized;
+  note?: string;
   room: string;
   /** Optional external link for the room. Leave empty to link to our own
    *  aerial map in the "location" section, which is usually what you want. */
@@ -34,7 +32,7 @@ export interface VenueBuilding {
    *  Use a free-form key (e.g. 'Umkleiden') for rooms without training. */
   room: string;
   /** Label shown on the map marker. */
-  label: Localized;
+  label: string;
   /** Position of the PIN CENTRE in percent of the map image (0 = left/top).
    *  The label box grows from the pin towards `side`, so its width does not
    *  influence where the pin lands. */
@@ -48,23 +46,23 @@ export interface VenueBuilding {
 
 export interface Coach {
   name: string;
-  role: Localized;
-  belt: Localized;
-  bio?: Localized;
+  role: string;
+  belt: string;
+  bio?: string;
   /** Quippy one-liner shown under the belt. */
-  tagline?: Localized;
+  tagline?: string;
   /** Path relative to /public, e.g. "/images/coach-1.svg" */
   photo: string;
   /** Optional action shot (square) shown on hover, e.g. "/images/coaches/bjarne-action.jpg" */
   photoHover?: string;
   /** Alt text describing the photo for screen readers. */
-  photoAlt: Localized;
+  photoAlt: string;
 }
 
 export interface PriceItem {
-  name: Localized;
+  name: string;
   price: string;
-  note?: Localized;
+  note?: string;
 }
 
 // === Club / brand =========================================================
@@ -130,10 +128,7 @@ export const social = {
 // stay correct if you re-request the image at another resolution.
 export const venueMap = {
   /** Alt text for the aerial photo. */
-  alt: {
-    de: 'Luftbild des TSG-Areals an der Tiergartenstraße mit markierten Trainingsgebäuden Athleticon und Gymnastikraum, den Umkleiden sowie Haupteingang und Eingang zum Athleticon',
-    en: 'Aerial photo of the TSG grounds on Tiergartenstraße with the training buildings Athleticon and Gymnastikraum, the changing rooms and the main and Athleticon entrances marked',
-  } satisfies Localized,
+  alt: 'Luftbild des TSG-Areals an der Tiergartenstraße mit markierten Trainingsgebäuden Athleticon und Gymnastikraum, den Umkleiden sowie Haupteingang und Eingang zum Athleticon',
   /** Attribution shown below the image.
    *  Wording is prescribed by the WMS AccessConstraints of the data source:
    *  "Als Rechteinhaber und Bereitsteller ist die Datenhaltende Stelle, sowie
@@ -141,23 +136,20 @@ export const venueMap = {
    *  Quellenvermerk: LGL-BW (2024) Datenlizenz Deutschland - Namensnennung -
    *  Version 2.0, www.lgl-bw.de"
    *  → Keep the format and update the year if you re-fetch the image. */
-  attribution: {
-    de: 'Luftbild: LGL-BW (2026) Datenlizenz Deutschland - Namensnennung - Version 2.0, www.lgl-bw.de',
-    en: 'Aerial image: LGL-BW (2026) Datenlizenz Deutschland - Namensnennung - Version 2.0, www.lgl-bw.de',
-  } satisfies Localized,
+  attribution: 'Luftbild: LGL-BW (2026) Datenlizenz Deutschland - Namensnennung - Version 2.0, www.lgl-bw.de',
   /** Link target for the licence name in the attribution line. */
   licenceUrl: 'https://www.govdata.de/dl-de/by-2-0',
   buildings: [
     {
       room: 'Athleticon',
-      label: { de: 'Athleticon', en: 'Athleticon' },
+      label: 'Athleticon',
       x: 17.5,
       y: 43.0,
       side: 'right',
     },
     {
       room: 'Gymnastikraum',
-      label: { de: 'Gymnastikraum', en: 'Gymnastikraum' },
+      label: 'Gymnastikraum',
       x: 41.2,
       y: 60.5,
       side: 'right',
@@ -165,7 +157,7 @@ export const venueMap = {
     {
       // No matching trainingSchedule entry → shown without weekdays.
       room: 'Umkleiden',
-      label: { de: 'Umkleiden', en: 'Changing rooms' },
+      label: 'Umkleiden',
       x: 30.0,
       y: 39.0,
       side: 'right',
@@ -173,7 +165,7 @@ export const venueMap = {
     },
     {
       room: 'Eingang Athleticon',
-      label: { de: 'Eingang Athleticon', en: 'Athleticon entrance' },
+      label: 'Eingang Athleticon',
       x: 19.3,
       y: 51.5,
       side: 'right',
@@ -181,7 +173,7 @@ export const venueMap = {
     },
     {
       room: 'Haupteingang',
-      label: { de: 'Haupteingang', en: 'Main entrance' },
+      label: 'Haupteingang',
       x: 81.8,
       y: 43.0,
       side: 'left',
@@ -194,41 +186,23 @@ export const venueMap = {
 export const about = {
   founded: '2026',
   paragraphs: [
-    {
-      de: 'BJJ Heidelberg wurde 2026 gegründet. Unser Ziel ist es, dir solides Brazilian Jiu-Jitsu in einer Atmosphäre beizubringen, in der sich absolute Anfänger und erfahrene Kampfsportler gleichermaßen willkommen fühlen.',
-      en: 'BJJ Heidelberg was founded in 2026. Our goal is to teach you solid Brazilian Jiu-Jitsu in an atmosphere where complete beginners and experienced martial artists feel equally welcome.',
-    },
-    {
-      de: 'Wir sind ein gemeinschaftlich geführter Verein. Sauberes Jiu-Jitsu, gegenseitiger Respekt und Spaß auf der Matte stehen an erster Stelle – nicht das Ego.',
-      en: 'We are a community-driven club. Clean Jiu-Jitsu, mutual respect and having fun on the mat come first – not the ego.',
-    },
-  ] satisfies Localized[],
+    'BJJ Heidelberg wurde 2026 gegründet. Unser Ziel ist es, dir solides Brazilian Jiu-Jitsu in einer Atmosphäre beizubringen, in der sich absolute Anfänger und erfahrene Kampfsportler gleichermaßen willkommen fühlen.',
+    'Wir sind ein gemeinschaftlich geführter Verein. Sauberes Jiu-Jitsu, gegenseitiger Respekt und Spaß auf der Matte stehen an erster Stelle – nicht das Ego.',
+  ],
 };
 
 // === Head coach ===========================================================
 export const headCoach = {
   name: 'Ben',
-  role: { de: 'Cheftrainer', en: 'Head Coach' } satisfies Localized,
-  belt: { de: 'Schwarzgurt', en: 'Black Belt' } satisfies Localized,
+  role: 'Cheftrainer',
+  belt: 'Schwarzgurt',
   photo: '/images/coaches/ben.jpg',
-  photoAlt: {
-    de: 'Porträtfoto von Cheftrainer Ben',
-    en: 'Portrait photo of head coach Ben',
-  } satisfies Localized,
+  photoAlt: 'Porträtfoto von Cheftrainer Ben',
   paragraphs: [
-    {
-      de: 'Bens BJJ-Reise startete 2011 in Hannover unter Douglas Mayer, nachdem er zwei Jahre lang Ju-Jutsu als Einstiegsdroge ausprobiert hatte. In den Jahren darauf führte ihn das Leben nach Heidelberg, wo er im AC Ziegelhausen gemeinsam mit Mitstreitern eine BJJ-Sparte ins Leben rief. Die ersten sieben Jahre fand er sich häufig auf Wettkämpfen im In- und Ausland wieder. 2019 wechselte er nach Handschuhsheim, wo er im Trainer-Duo die sportliche und strukturelle Leitung der BJJ-Sparte übernahm. 2023 verliehen ihm Tomi Kareela und Tuomas Ylinampa den Schwarzgurt. Seit 2026 gehört er zur sportlichen Leitung des BJJ Heidelberg e.V.',
-      en: "Ben's BJJ journey started in 2011 in Hannover under Douglas Mayer, after two years of trying out Ju-Jutsu as a gateway drug. In the years that followed, life brought him to Heidelberg, where he and a few fellow enthusiasts founded a BJJ department at AC Ziegelhausen. For the first seven years, he regularly found himself at competitions in Germany and abroad. In 2019 he moved on to Handschuhsheim, where he took over the athletic and organizational leadership of the BJJ department in a coaching duo. In 2023, Tomi Kareela and Tuomas Ylinampa awarded him his black belt. Since 2026, he has been part of the athletic leadership of BJJ Heidelberg e.V.",
-    },
-    {
-      de: 'Bens Jiu-Jitsu ist von grundlegenden Basiselementen geprägt. Genau wie sein metallischer Musikgeschmack: simpel und intensiv. Er glaubt fest an stabile Fundamente und ein druckorientiertes Spiel. Er glaubt auch an eine offene Betrachtung des Sports und eine ebenso offene Lebenseinstellung. Training sollte immer fordernd sein, im besten Fall körperlich und kognitiv. In seinem Training soll es stets um die Sache Jiu-Jitsu gehen, um die innere und körperliche Auseinandersetzung und um das aktive Machen.',
-      en: "Ben's Jiu-Jitsu is shaped by fundamental basics, just like his taste in metal: simple and intense. He firmly believes in solid foundations and a pressure-oriented game. He also believes in an open view of the sport and an equally open attitude to life. Training should always be demanding, ideally both physically and cognitively. In his classes, it is always about the thing itself, Jiu-Jitsu: the inner and physical confrontation, and actively doing.",
-    },
-    {
-      de: 'Spread the love.',
-      en: 'Spread the love.',
-    },
-  ] satisfies Localized[],
+    'Bens BJJ-Reise startete 2011 in Hannover unter Douglas Mayer, nachdem er zwei Jahre lang Ju-Jutsu als Einstiegsdroge ausprobiert hatte. In den Jahren darauf führte ihn das Leben nach Heidelberg, wo er im AC Ziegelhausen gemeinsam mit Mitstreitern eine BJJ-Sparte ins Leben rief. Die ersten sieben Jahre fand er sich häufig auf Wettkämpfen im In- und Ausland wieder. 2019 wechselte er nach Handschuhsheim, wo er im Trainer-Duo die sportliche und strukturelle Leitung der BJJ-Sparte übernahm. 2023 verliehen ihm Tomi Kareela und Tuomas Ylinampa den Schwarzgurt. Seit 2026 gehört er zur sportlichen Leitung des BJJ Heidelberg e.V.',
+    'Bens Jiu-Jitsu ist von grundlegenden Basiselementen geprägt. Genau wie sein metallischer Musikgeschmack: simpel und intensiv. Er glaubt fest an stabile Fundamente und ein druckorientiertes Spiel. Er glaubt auch an eine offene Betrachtung des Sports und eine ebenso offene Lebenseinstellung. Training sollte immer fordernd sein, im besten Fall körperlich und kognitiv. In seinem Training soll es stets um die Sache Jiu-Jitsu gehen, um die innere und körperliche Auseinandersetzung und um das aktive Machen.',
+    'Spread the love.',
+  ],
 };
 
 // === Training schedule ====================================================
@@ -236,19 +210,19 @@ export const trainingSchedule: TrainingSlot[] = [
   {
     day: 'Thursday',
     time: '18:00 – 19:30',
-    title: { de: 'BJJ-Training', en: 'BJJ Training' },
+    title: 'BJJ-Training',
     room: 'Athleticon',
   },
   {
     day: 'Friday',
     time: '18:30 – 20:00',
-    title: { de: 'BJJ-Training', en: 'BJJ Training' },
+    title: 'BJJ-Training',
     room: 'Gymnastikraum',
   },
   {
     day: 'Saturday',
     time: '11:00 – 12:30',
-    title: { de: 'Open Mat', en: 'Open Mat' },
+    title: 'Open Mat',
     room: 'Athleticon',
   },
 ];
@@ -257,66 +231,45 @@ export const trainingSchedule: TrainingSlot[] = [
 export const coaches: Coach[] = [
   {
     name: 'Bjarne',
-    role: { de: 'Trainer', en: 'Coach' },
-    belt: { de: 'Lila Gurt', en: 'Purple Belt' },
-    tagline: {
-      de: 'Judo-Braungurt. Du lernst die Hallendecke gleich aus nächster Nähe kennen.',
-      en: 'Judo brown belt. Will have you staring at the ceiling before you finish saying hello.',
-    },
+    role: 'Trainer',
+    belt: 'Lila Gurt',
+    tagline: 'Judo-Braungurt. Du lernst die Hallendecke gleich aus nächster Nähe kennen.',
     photo: '/images/coaches/bjarne.jpg',
     photoHover: '/images/coaches/bjarne-action.jpg',
-    photoAlt: {
-      de: 'Porträtfoto von Trainer Bjarne',
-      en: 'Portrait photo of coach Bjarne',
-    },
+    photoAlt: 'Porträtfoto von Trainer Bjarne',
   },
   {
     name: 'Jan',
-    role: { de: 'Trainer', en: 'Coach' },
-    belt: { de: 'Lila Gurt', en: 'Purple Belt' },
-    tagline: {
-      de: 'Sieht steif aus, ist es nicht. Holt sich deinen Rücken und entschuldigt sich danach.',
-      en: 'Looks stiff, isn’t. Will take your back and apologise afterwards.',
-    },
+    role: 'Trainer',
+    belt: 'Lila Gurt',
+    tagline: 'Sieht steif aus, ist es nicht. Holt sich deinen Rücken und entschuldigt sich danach.',
     photo: '/images/coaches/jan.jpg',
     photoHover: '/images/coaches/jan-action.jpg',
-    photoAlt: {
-      de: 'Porträtfoto von Trainer Jan',
-      en: 'Portrait photo of coach Jan',
-    },
+    photoAlt: 'Porträtfoto von Trainer Jan',
   },
   {
     name: 'Katja',
-    role: { de: 'Trainerin', en: 'Coach' },
-    belt: { de: 'Blauer Gurt', en: 'Blue Belt' },
-    tagline: {
-      de: 'Ihre Guard zu passieren ist ein Langzeitprojekt. Proviant nicht vergessen.',
-      en: 'Passing her guard is a long-term project. Bring snacks.',
-    },
+    role: 'Trainerin',
+    belt: 'Blauer Gurt',
+    tagline: 'Ihre Guard zu passieren ist ein Langzeitprojekt. Proviant nicht vergessen.',
     photo: '/images/coaches/katja.jpg',
-    photoAlt: {
-      de: 'Porträtfoto von Trainerin Katja',
-      en: 'Portrait photo of coach Katja',
-    },
+    photoAlt: 'Porträtfoto von Trainerin Katja',
   },
 ];
 
 // === Pricing ==============================================================
 // `price` carries only the amount; the "/ month" suffix is localized in the UI.
 export const pricing: PriceItem[] = [
-  { name: { de: 'Erwachsene', en: 'Adults' }, price: '€35' },
+  { name: 'Erwachsene', price: '€35' },
   {
-    name: { de: 'Jugendliche', en: 'Youth' },
+    name: 'Jugendliche',
     price: '€25',
-    note: { de: 'Unter 18 Jahren', en: 'Under 18 years' },
+    note: 'Unter 18 Jahren',
   },
   {
-    name: { de: 'Ermäßigt', en: 'Reduced rate' },
+    name: 'Ermäßigt',
     price: '€25',
-    note: {
-      de: 'Für Schüler, Studierende und Auszubildende mit gültigem Nachweis.',
-      en: 'For school pupils, university students and apprentices with valid proof.',
-    },
+    note: 'Für Schüler, Studierende und Auszubildende mit gültigem Nachweis.',
   },
 ];
 
@@ -344,14 +297,11 @@ export const campai = {
 // Standalone 8-week intro course, advertised on /beginners.
 export const beginnersCourse = {
   classes: 8,
-  weekday: { de: 'Donnerstag', en: 'Thursday' } satisfies Localized,
+  weekday: 'Donnerstag',
   time: '18:00',
-  startDate: { de: '21. Januar 2027', en: '21 January 2027' } satisfies Localized,
-  bookingDeadline: {
-    de: '18. Februar 2027 um 18:00 Uhr',
-    en: '18 February 2027 at 18:00',
-  } satisfies Localized,
-  endDate: { de: '11. März 2027', en: '11 March 2027' } satisfies Localized,
+  startDate: '21. Januar 2027',
+  bookingDeadline: '18. Februar 2027 um 18:00 Uhr',
+  endDate: '11. März 2027',
   /** Fee for the rest of the course, due only if you continue after the
    *  free first session. */
   price: '60 €',
@@ -382,289 +332,139 @@ export const documents: ClubDocument[] = [
 
 // === Guidelines / Trainingsregeln =========================================
 export interface GuidelineItem {
-  title: Localized;
-  text: Localized;
+  title: string;
+  text: string;
 }
 
 export interface GuidelineGroup {
   /** Stable, language-neutral id used for the section anchor. */
   id: string;
-  category: Localized;
+  category: string;
   items: GuidelineItem[];
 }
 
 export const guidelines: GuidelineGroup[] = [
   {
     id: 'hygiene',
-    category: { de: 'Hygiene', en: 'Hygiene' },
+    category: 'Hygiene',
     items: [
       {
-        title: {
-          de: 'Bleib zu Hause, wenn du krank bist',
-          en: 'Stay home if you are sick',
-        },
-        text: {
-          de: 'Wenn du Anzeichen einer Erkältung oder Krankheit bemerkst, bleib bitte zu Hause, um deine Trainingspartner nicht anzustecken.',
-          en: 'If you notice any signs of a cold or illness, please stay home so you don’t infect your training partners.',
-        },
+        title: 'Bleib zu Hause, wenn du krank bist',
+        text: 'Wenn du Anzeichen einer Erkältung oder Krankheit bemerkst, bleib bitte zu Hause, um deine Trainingspartner nicht anzustecken.',
       },
       {
-        title: {
-          de: 'Keine Schuhe auf der Matte',
-          en: 'No shoes on the mat',
-        },
-        text: {
-          de: 'Damit kein Schmutz und keine Bakterien auf die Matte gelangen, zieh deine Schuhe aus, bevor du sie betrittst.',
-          en: 'To keep dirt and bacteria off the mat, take your shoes off before stepping onto it.',
-        },
+        title: 'Keine Schuhe auf der Matte',
+        text: 'Damit kein Schmutz und keine Bakterien auf die Matte gelangen, zieh deine Schuhe aus, bevor du sie betrittst.',
       },
       {
-        title: {
-          de: 'Geh nicht barfuß von der Matte',
-          en: 'Don’t walk barefoot off the mat',
-        },
-        text: {
-          de: 'Vor allem nicht zur Toilette! Nutze Schlappen, wann immer du die Matte verlässt.',
-          en: 'Especially not to the bathroom! Use slippers whenever you leave the mat.',
-        },
+        title: 'Geh nicht barfuß von der Matte',
+        text: 'Vor allem nicht zur Toilette! Nutze Schlappen, wann immer du die Matte verlässt.',
       },
       {
-        title: {
-          de: 'Wasch deine Ausrüstung',
-          en: 'Wash your gear',
-        },
-        text: {
-          de: 'Wasch deinen Gi und deine Kleidung nach jedem Training – inklusive deines Gurts.',
-          en: 'Wash your Gi and clothing after every session – including your belt.',
-        },
+        title: 'Wasch deine Ausrüstung',
+        text: 'Wasch deinen Gi und deine Kleidung nach jedem Training – inklusive deines Gurts.',
       },
       {
-        title: {
-          de: 'Halte deine Nägel kurz',
-          en: 'Keep your nails short',
-        },
-        text: {
-          de: 'Lange Finger- und Fußnägel sind ein Verletzungsrisiko für deine Partner. Bitte schneide sie vor dem Training.',
-          en: 'Long finger- and toenails are an injury risk for your partners. Please trim them before training.',
-        },
+        title: 'Halte deine Nägel kurz',
+        text: 'Lange Finger- und Fußnägel sind ein Verletzungsrisiko für deine Partner. Bitte schneide sie vor dem Training.',
       },
       {
-        title: {
-          de: 'Schmuck und Piercings ablegen',
-          en: 'Remove jewellery and piercings',
-        },
-        text: {
-          de: 'Sie können sich verfangen und dich oder andere verletzen.',
-          en: 'They can get caught and injure you or others.',
-        },
+        title: 'Schmuck und Piercings ablegen',
+        text: 'Sie können sich verfangen und dich oder andere verletzen.',
       },
       {
-        title: {
-          de: 'Benutze Deo',
-          en: 'Use deodorant',
-        },
-        text: {
-          de: 'Niemand trainiert gern mit einem unangenehm riechenden Partner. Bitte benutze vor dem Training Deo.',
-          en: 'No one likes training with an unpleasant-smelling partner. Please use deodorant before class.',
-        },
+        title: 'Benutze Deo',
+        text: 'Niemand trainiert gern mit einem unangenehm riechenden Partner. Bitte benutze vor dem Training Deo.',
       },
       {
-        title: {
-          de: 'Kein Training mit offenen Wunden',
-          en: 'No training with open wounds',
-        },
-        text: {
-          de: 'Wenn du offene Wunden oder Hautausschläge hast, setz bitte aus, um nichts zu übertragen.',
-          en: 'If you have open wounds or skin rashes, please sit out to avoid spreading anything.',
-        },
+        title: 'Kein Training mit offenen Wunden',
+        text: 'Wenn du offene Wunden oder Hautausschläge hast, setz bitte aus, um nichts zu übertragen.',
       },
     ],
   },
   {
     id: 'safety',
-    category: { de: 'Sicherheit', en: 'Safety' },
+    category: 'Sicherheit',
     items: [
       {
-        title: {
-          de: 'Verletze deine Partner nicht',
-          en: 'Don’t injure your partners',
-        },
-        text: {
-          de: 'Die Sicherheit von dir und deinen Trainingspartnern steht über allem anderen.',
-          en: 'The safety of you and your training partners comes above everything else.',
-        },
+        title: 'Verletze deine Partner nicht',
+        text: 'Die Sicherheit von dir und deinen Trainingspartnern steht über allem anderen.',
       },
       {
-        title: {
-          de: 'Manche Techniken sind nicht erlaubt',
-          en: 'Some techniques are not allowed',
-        },
-        text: {
-          de: 'Aus Sicherheitsgründen vermeiden wir bestimmte Techniken, z. B. Slams, Jumping Guard, Scherenwürfe, Neck Cranks und Heel Hooks im Gi.',
-          en: 'For safety reasons we avoid certain techniques, e.g. slams, jumping guard, scissor takedowns, neck cranks and heel hooks in the Gi.',
-        },
+        title: 'Manche Techniken sind nicht erlaubt',
+        text: 'Aus Sicherheitsgründen vermeiden wir bestimmte Techniken, z. B. Slams, Jumping Guard, Scherenwürfe, Neck Cranks und Heel Hooks im Gi.',
       },
       {
-        title: {
-          de: 'Sprich dich mit deinem Partner ab',
-          en: 'Communicate with your partner',
-        },
-        text: {
-          de: 'Flow Rolling oder eine Wettkampfrunde? Beinhebel erlaubt oder nicht? Klärt das vorher.',
-          en: 'Flow rolling or a competition round? Leg locks allowed or not? Agree on it beforehand.',
-        },
+        title: 'Sprich dich mit deinem Partner ab',
+        text: 'Flow Rolling oder eine Wettkampfrunde? Beinhebel erlaubt oder nicht? Klärt das vorher.',
       },
       {
-        title: {
-          de: 'Beginnt sitzend, wenn die Matte voll ist',
-          en: 'Start seated when the mat is full',
-        },
-        text: {
-          de: 'Wenn es voll wird, lasst Takedowns weg, um nicht aufeinander zu treten.',
-          en: 'When it gets crowded, skip takedowns to avoid stepping on each other.',
-        },
+        title: 'Beginnt sitzend, wenn die Matte voll ist',
+        text: 'Wenn es voll wird, lasst Takedowns weg, um nicht aufeinander zu treten.',
       },
       {
-        title: {
-          de: 'Achte auf deine Umgebung',
-          en: 'Watch your surroundings',
-        },
-        text: {
-          de: 'Auf einer vollen Matte achtet aufeinander, um Zusammenstöße zu vermeiden.',
-          en: 'On a full mat, keep an eye on each other to avoid collisions.',
-        },
+        title: 'Achte auf deine Umgebung',
+        text: 'Auf einer vollen Matte achtet aufeinander, um Zusammenstöße zu vermeiden.',
       },
       {
-        title: {
-          de: 'Beachte Größenunterschiede',
-          en: 'Mind size differences',
-        },
-        text: {
-          de: 'Wenn du mit kleineren Partnern rollst, nutze Technik statt Kraft und kontrolliere dein Gewicht.',
-          en: 'When rolling with smaller partners, use technique instead of strength and control your weight.',
-        },
+        title: 'Beachte Größenunterschiede',
+        text: 'Wenn du mit kleineren Partnern rollst, nutze Technik statt Kraft und kontrolliere dein Gewicht.',
       },
       {
-        title: {
-          de: 'Setze Submissions kontrolliert an',
-          en: 'Apply submissions under control',
-        },
-        text: {
-          de: 'Training ist kein Wettkampf. Setze Submissions langsam an und gib deinem Partner Zeit zum Abklopfen.',
-          en: 'Training is not competition. Apply submissions slowly and give your partner time to tap.',
-        },
+        title: 'Setze Submissions kontrolliert an',
+        text: 'Training ist kein Wettkampf. Setze Submissions langsam an und gib deinem Partner Zeit zum Abklopfen.',
       },
       {
-        title: {
-          de: 'Klopf früh und jederzeit ab',
-          en: 'Tap early and any time',
-        },
-        text: {
-          de: 'Wenn du in einer Submission gefangen bist, klopf ab. Deine Gesundheit ist wichtiger als dein Ego.',
-          en: 'If you’re caught in a submission, tap. Your health is more important than your ego.',
-        },
+        title: 'Klopf früh und jederzeit ab',
+        text: 'Wenn du in einer Submission gefangen bist, klopf ab. Deine Gesundheit ist wichtiger als dein Ego.',
       },
       {
-        title: {
-          de: 'Setz eine Runde aus, wenn nötig',
-          en: 'Sit out a round if needed',
-        },
-        text: {
-          de: 'Brauchst du eine Pause? Kein Problem – setz ruhig eine Runde aus.',
-          en: 'Need a break? No problem – feel free to sit out a round.',
-        },
+        title: 'Setz eine Runde aus, wenn nötig',
+        text: 'Brauchst du eine Pause? Kein Problem – setz ruhig eine Runde aus.',
       },
       {
-        title: {
-          de: 'Melde Verletzungen',
-          en: 'Report injuries',
-        },
-        text: {
-          de: 'Wenn sich jemand verletzt, sag uns sofort Bescheid, damit wir helfen können.',
-          en: 'If someone gets injured, let us know immediately so we can help.',
-        },
+        title: 'Melde Verletzungen',
+        text: 'Wenn sich jemand verletzt, sag uns sofort Bescheid, damit wir helfen können.',
       },
     ],
   },
   {
     id: 'training',
-    category: { de: 'Training', en: 'Training' },
+    category: 'Training',
     items: [
       {
-        title: {
-          de: 'Passe die Intensität an',
-          en: 'Match the intensity',
-        },
-        text: {
-          de: 'Nicht jede Runde ist eine Wettkampfrunde. Passe dich an Können, Größe, Alter und Energie deines Partners an.',
-          en: 'Not every round is a competition round. Adjust to your partner’s skill, size, age and energy.',
-        },
+        title: 'Passe die Intensität an',
+        text: 'Nicht jede Runde ist eine Wettkampfrunde. Passe dich an Können, Größe, Alter und Energie deines Partners an.',
       },
       {
-        title: {
-          de: 'Du darfst jeden ablehnen',
-          en: 'You can turn anyone down',
-        },
-        text: {
-          de: 'Du musst mit niemandem rollen, mit dem du nicht willst – aus welchem Grund auch immer.',
-          en: 'You don’t have to roll with anyone you don’t want to – for any reason.',
-        },
+        title: 'Du darfst jeden ablehnen',
+        text: 'Du musst mit niemandem rollen, mit dem du nicht willst – aus welchem Grund auch immer.',
       },
       {
-        title: {
-          de: 'Stell Fragen',
-          en: 'Ask questions',
-        },
-        text: {
-          de: 'Vor, während und nach dem Training. Wir sind alle hier, um zu lernen – es gibt keine dummen Fragen.',
-          en: 'Before, during and after training. We’re all here to learn – there are no stupid questions.',
-        },
+        title: 'Stell Fragen',
+        text: 'Vor, während und nach dem Training. Wir sind alle hier, um zu lernen – es gibt keine dummen Fragen.',
       },
       {
-        title: {
-          de: 'Cross-Training ist willkommen',
-          en: 'Cross-training is welcome',
-        },
-        text: {
-          de: 'Wir freuen uns, wenn du andere Gyms besuchst – und wir haben auch gerne Gäste auf unserer Matte.',
-          en: 'We’re happy when you visit other gyms – and we love having guests on our mat too.',
-        },
+        title: 'Cross-Training ist willkommen',
+        text: 'Wir freuen uns, wenn du andere Gyms besuchst – und wir haben auch gerne Gäste auf unserer Matte.',
       },
       {
-        title: {
-          de: 'Hab Spaß!',
-          en: 'Have fun!',
-        },
-        text: {
-          de: 'Für die meisten von uns ist Jiu-Jitsu ein Hobby. Strebe danach, dich zu verbessern, aber hab dabei immer Spaß.',
-          en: 'For most of us, Jiu-Jitsu is a hobby. Strive to improve, but always have fun doing it.',
-        },
+        title: 'Hab Spaß!',
+        text: 'Für die meisten von uns ist Jiu-Jitsu ein Hobby. Strebe danach, dich zu verbessern, aber hab dabei immer Spaß.',
       },
     ],
   },
   {
     id: 'misc',
-    category: { de: 'Sonstiges', en: 'Miscellaneous' },
+    category: 'Sonstiges',
     items: [
       {
-        title: {
-          de: 'Sei pünktlich',
-          en: 'Be on time',
-        },
-        text: {
-          de: 'Komm rechtzeitig vor Trainingsbeginn. Wenn du zu spät bist, steig ruhig und respektvoll ins laufende Training ein.',
-          en: 'Arrive in good time before training starts. If you’re late, join the ongoing session calmly and respectfully.',
-        },
+        title: 'Sei pünktlich',
+        text: 'Komm rechtzeitig vor Trainingsbeginn. Wenn du zu spät bist, steig ruhig und respektvoll ins laufende Training ein.',
       },
       {
-        title: {
-          de: 'Gib uns Feedback',
-          en: 'Give us feedback',
-        },
-        text: {
-          de: 'Unsere Mitglieder stehen an erster Stelle. Wir freuen uns immer über dein Feedback.',
-          en: 'Our members matter most. We always welcome your feedback.',
-        },
+        title: 'Gib uns Feedback',
+        text: 'Unsere Mitglieder stehen an erster Stelle. Wir freuen uns immer über dein Feedback.',
       },
     ],
   },

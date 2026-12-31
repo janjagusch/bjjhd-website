@@ -1,18 +1,11 @@
 ---
 import { withBase } from '../utils/withBase';
-import { defaultLocale, routes, ui } from '../i18n';
-import type { Locale } from '../i18n';
-
-interface Props {
-  lang?: Locale;
-}
-
-const { lang = defaultLocale } = Astro.props;
+import { routes, ui } from '../i18n';
 ---
 
 <header class="container container--wide site-header">
-  <a href={withBase(routes.home[lang])}>
-    <span aria-hidden="true">←</span> {ui[lang].homeAria}
+  <a href={withBase(routes.home)}>
+    <span aria-hidden="true">←</span> {ui.homeAria}
   </a>
 </header>
 

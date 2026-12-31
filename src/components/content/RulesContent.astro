@@ -1,14 +1,7 @@
 ---
 import { guidelines } from '../../config';
-import { ui, defaultLocale } from '../../i18n';
-import type { Locale } from '../../i18n';
-
-interface Props {
-  lang?: Locale;
-}
-
-const { lang = defaultLocale } = Astro.props;
-const t = ui[lang];
+import { ui } from '../../i18n';
+const t = ui;
 ---
 
 <section class="section">
@@ -24,13 +17,13 @@ const t = ui[lang];
             aria-labelledby={`g-${group.id}`}
           >
             <h2 id={`g-${group.id}`} class="guidelines__category">
-              {group.category[lang]}
+              {group.category}
             </h2>
             <ul class="guidelines__list">
               {group.items.map((item) => (
                 <li class="guidelines__item">
-                  <h3 class="guidelines__title">{item.title[lang]}</h3>
-                  <p class="guidelines__text">{item.text[lang]}</p>
+                  <h3 class="guidelines__title">{item.title}</h3>
+                  <p class="guidelines__text">{item.text}</p>
                 </li>
               ))}
             </ul>
