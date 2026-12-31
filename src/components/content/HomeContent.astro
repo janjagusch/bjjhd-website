@@ -7,28 +7,20 @@ import VenueMap from '../VenueMap.astro';
 import StructuredData from '../StructuredData.astro';
 import { campai, club, contact, pricing, trainingSchedule } from '../../config';
 import { withBase } from '../../utils/withBase';
-import { ui, routes, homeAnchor, defaultLocale } from '../../i18n';
-import type { Locale } from '../../i18n';
-
-interface Props {
-  lang?: Locale;
-}
-
-const { lang = defaultLocale } = Astro.props;
-const t = ui[lang];
-const de = lang === 'de';
+import { ui, routes, homeAnchor } from '../../i18n';
+const t = ui;
 ---
 
 <StructuredData />
-<Hero lang={lang} />
+<Hero />
 
 <section class="section--dark training-overview" id="training" aria-labelledby="training-times-title">
   <div class="container container--wide training-overview__inner">
-    <h2 id="training-times-title">{de ? 'Trainingszeiten' : 'Training times'}</h2>
+    <h2 id="training-times-title">Trainingszeiten</h2>
     {trainingSchedule.map((slot) => (
       <div class="training-overview__slot">
         <h3>{t.weekdays[slot.day.toLowerCase()] ?? slot.day}</h3>
-        <p>{slot.time}<br />{slot.title[lang]}</p>
+        <p>{slot.time}<br />{slot.title}</p>
       </div>
     ))}
   </div>
@@ -36,27 +28,17 @@ const de = lang === 'de';
 <section id="what" class="section">
   <div class="container container--wide">
     <h2>{t.whatHeading}</h2>
-    {
-      lang === 'de' ? (
-        <p class="section__intro">
-          Brazilian Jiu-Jitsu (BJJ) ist eine Kampfsportart, die sich auf
-          Bodenkampf, Hebel und Würger konzentriert. Mit Technik, Timing und
-          Hebelwirkung statt roher Kraft kannst du auch größere und stärkere
-          Partner kontrollieren. Du brauchst keine Vorkenntnisse.
-        </p>
-      ) : (
-        <p class="section__intro">
-          Brazilian Jiu-Jitsu (BJJ) is a martial art focused on ground
-          fighting, joint locks and chokes. Using technique, timing and leverage
-          instead of raw strength, you can control bigger and stronger partners.
-          No prior experience needed.
-        </p>
-      )
-    }
-    <p style="margin-top: var(--space-md);">
-      <a href={withBase(routes.beginners[lang])}>{t.whatLink}</a>
+    <p class="section__intro">
+      Brazilian Jiu-Jitsu (BJJ) ist eine Kampfsportart, die sich auf
+      Bodenkampf, Hebel und Würger konzentriert. Mit Technik, Timing und
+      Hebelwirkung statt roher Kraft kannst du auch größere und stärkere
+      Partner kontrollieren. Du brauchst keine Vorkenntnisse.
     </p>
-    <HomePhotos lang={lang} />
+
+    <p style="margin-top: var(--space-md);">
+      <a href={withBase(routes.beginners)}>{t.whatLink}</a>
+    </p>
+    <HomePhotos />
   </div>
 </section>
 
@@ -64,10 +46,8 @@ const de = lang === 'de';
   <div class="container container--wide club__inner">
     <div>
       <h2 id="club-title">{club.name}</h2>
-      <p>{de
-        ? 'Wir sind ein gemeinschaftlich geführter Verein. Auf der Matte zählen für uns saubere Technik, gegenseitiger Respekt und Spaß am gemeinsamen Training.'
-        : 'We’re a community-run club. On the mat, we value good technique, mutual respect, and having fun training together.'}</p>
-      <a href={withBase(routes.about[lang])}>{t.aboutHeading} <span aria-hidden="true">→</span></a>
+      <p>Wir sind ein gemeinschaftlich geführter Verein. Auf der Matte zählen für uns saubere Technik, gegenseitiger Respekt und Spaß am gemeinsamen Training.</p>
+      <a href={withBase(routes.about)}>{t.aboutHeading} <span aria-hidden="true">→</span></a>
     </div>
     <img
       src={withBase('/images/home/club-group.webp')}
@@ -75,7 +55,7 @@ const de = lang === 'de';
       height="675"
       loading="lazy"
       decoding="async"
-      alt={de ? 'Mitglieder von BJJ Heidelberg beim Gruppenfoto auf der Matte.' : 'BJJ Heidelberg members pose for a group photo on the mat.'}
+      alt="Mitglieder von BJJ Heidelberg beim Gruppenfoto auf der Matte."
     />
   </div>
 </section>
@@ -84,29 +64,17 @@ const de = lang === 'de';
 <section id="training-details" class="section">
   <div class="container">
     <h2>{t.trainingHeading}</h2>
-    {
-      lang === 'de' ? (
-        <p class="section__intro">
-          Wir trainieren Brazilian Jiu-Jitsu im Gi. Anfänger sind jederzeit
-          willkommen, Mindestalter 16. Für dein
-          <a href={homeAnchor(lang, 'trial')}>Probetraining</a> kannst du in
-          normaler Sportkleidung kommen – wenn du dich vorher meldest, können wir
-          dir wahrscheinlich einen Gi leihen. Bitte lies auch unsere
-          <a href={withBase(routes.rules[lang])}>Regeln</a>.
-        </p>
-      ) : (
-        <p class="section__intro">
-          We train Brazilian Jiu-Jitsu in the Gi. Beginners are welcome any
-          time, minimum age 16. For your
-          <a href={homeAnchor(lang, 'trial')}>trial session</a> you can come in
-          regular sportswear – if you message us beforehand, we can probably lend
-          you a Gi. Please also read our
-          <a href={withBase(routes.rules[lang])}>rules</a>.
-        </p>
-      )
-    }
+    <p class="section__intro">
+      Wir trainieren Brazilian Jiu-Jitsu im Gi. Anfänger sind jederzeit
+      willkommen, Mindestalter 16. Für dein
+      <a href={homeAnchor('trial')}>Probetraining</a> kannst du in
+      normaler Sportkleidung kommen – wenn du dich vorher meldest, können wir
+      dir wahrscheinlich einen Gi leihen. Bitte lies auch unsere
+      <a href={withBase(routes.rules)}>Regeln</a>.
+    </p>
+
     <div style="margin-top: var(--space-xl);">
-      <TrainingSchedule lang={lang} />
+      <TrainingSchedule />
     </div>
   </div>
 </section>
@@ -132,14 +100,14 @@ const de = lang === 'de';
       </p>
     </div>
     <p class="venue-info">
-      {de ? 'Wenn du mit dem Auto kommst, nutze den' : 'If you come by car, use the'}{' '}
+      Wenn du mit dem Auto kommst, nutze den{' '}
       <a
         href="https://maps.app.goo.gl/tiPE2gZkjqbkHdeo9"
         target="_blank"
         rel="noopener noreferrer"
-      >{de ? 'Parkplatz des Tiergartenbads' : 'Tiergarten swimming pool car park'}{' ↗'}</a>.
+      >Parkplatz des Tiergartenbads{' ↗'}</a>.
     </p>
-    <VenueMap lang={lang} />
+    <VenueMap />
   </div>
 </section>
 
@@ -147,23 +115,14 @@ const de = lang === 'de';
 <section id="trial" class="section">
   <div class="container">
     <h2>{t.trialHeading}</h2>
-    {
-      lang === 'de' ? (
-        <p class="section__intro">
-          Besucher und alle, die ein Probetraining möchten, sind herzlich
-          willkommen – deine erste Stunde ist <strong>kostenlos</strong>. Melde
-          dich unten an und wir kommen auf dich zurück.
-        </p>
-      ) : (
-        <p class="section__intro">
-          Visitors and people wanting a trial session are very welcome – your
-          first class is <strong>free</strong>. Register below and we’ll get back
-          to you.
-        </p>
-      )
-    }
+    <p class="section__intro">
+      Besucher und alle, die ein Probetraining möchten, sind herzlich
+      willkommen – deine erste Stunde ist <strong>kostenlos</strong>. Melde
+      dich unten an und wir kommen auf dich zurück.
+    </p>
+
     <div style="margin-top: var(--space-xl);">
-      <CampaiSignup src={campai.trialFormSrc} lang={lang} />
+      <CampaiSignup src={campai.trialFormSrc} />
     </div>
   </div>
 </section>
@@ -176,33 +135,24 @@ const de = lang === 'de';
       {
         pricing.map((item) => (
           <div class="card price">
-            <h3 class="price__name">{item.name[lang]}</h3>
+            <h3 class="price__name">{item.name}</h3>
             <p class="price__amount">
               {item.price} <span class="price__suffix">{t.priceSuffix}</span>
             </p>
-            {item.note && <p class="price__note">{item.note[lang]}</p>}
+            {item.note && <p class="price__note">{item.note}</p>}
           </div>
         ))
       }
     </div>
     {/* Tickets for non-members; membership stays the primary option. */}
     <p class="prices__tickets">
-      {
-        de ? (
-          <>
-            Noch kein Mitglied? Mit einem{' '}
-            <a href={withBase(routes.tickets[lang])}>Tagesticket</a> kannst du an einem
-            angeleiteten Training teilnehmen. Die Open Mat ist kostenlos für
-            alle.
-          </>
-        ) : (
-          <>
-            Not a member yet? With a{' '}
-            <a href={withBase(routes.tickets[lang])}>day pass</a> you can join an
-            instructed class. The open mat is free for everyone.
-          </>
-        )
-      }
+      <>
+        Noch kein Mitglied? Mit einem{' '}
+        <a href={withBase(routes.tickets)}>Tagesticket</a> kannst du an einem
+        angeleiteten Training teilnehmen. Die Open Mat ist kostenlos für
+        alle.
+      </>
+
     </p>
   </div>
 </section>
@@ -213,7 +163,7 @@ const de = lang === 'de';
     <div>
       <h2>{t.joinHeading}</h2>
       <p class="section__intro">{t.joinIntro}</p>
-      <a href={withBase(routes.signup[lang])} class="btn btn--primary signup__link">{t.ctaMember}</a>
+      <a href={withBase(routes.signup)} class="btn btn--primary signup__link">{t.ctaMember}</a>
     </div>
     <img
       src={withBase('/images/home/membership.webp')}
@@ -221,7 +171,7 @@ const de = lang === 'de';
       height="960"
       loading="lazy"
       decoding="async"
-      alt={de ? 'Zwei Vereinsmitglieder lachen gemeinsam auf der Matte.' : 'Two club members laugh together on the mat.'}
+      alt="Zwei Vereinsmitglieder lachen gemeinsam auf der Matte."
     />
   </div>
 </section>

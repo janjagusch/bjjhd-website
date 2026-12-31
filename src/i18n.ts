@@ -1,44 +1,34 @@
 /**
- * Internationalisation layer.
- *
- * The homepage is German. Translated supporting pages live under /en. This file holds:
- *   - the locale definitions
- *   - the route map (route key → path per locale) used for nav + hreflang
+ * Shared German site copy. The site is German only. This file holds:
+ *   - the route map (route key → path)
  *   - all repeated UI strings (nav, buttons, headings, weekday labels …)
  *
  * Page-specific prose with inline links lives in the matching content
  * component, since it is easier to read with the markup next to it.
  */
 
-export const locales = ['de', 'en'] as const;
-export type Locale = (typeof locales)[number];
-export const defaultLocale: Locale = 'de';
-
-/** A string that exists in every locale. */
-export type Localized = Record<Locale, string>;
-
 // === Route map ============================================================
 // Paths are WITHOUT the deploy base path; wrap them in withBase() at use time.
 export const routes = {
-  home: { de: '/', en: '/' },
-  about: { de: '/ueber-uns', en: '/en/about' },
-  beginners: { de: '/einsteiger', en: '/en/beginners' },
+  home: '/',
+  about: '/ueber-uns',
+  beginners: '/einsteiger',
   // Landing page for the 8-week beginners course (not in the main nav).
-  course: { de: '/beginners', en: '/en/beginners-course' },
+  course: '/beginners',
   // Ticket purchase for beginners course participants (sent by mail, not in nav).
-  courseTicket: { de: '/beginners-ticket', en: '/en/beginners-ticket' },
+  courseTicket: '/beginners-ticket',
   // Ticket purchase for non-members (linked from the prices section on home).
-  tickets: { de: '/tickets', en: '/en/tickets' },
-  rules: { de: '/regeln', en: '/en/rules' },
-  signup: { de: '/mitglied-werden', en: '/en/signup' },
-  confirmation: { de: '/danke', en: '/en/thank-you' },
+  tickets: '/tickets',
+  rules: '/regeln',
+  signup: '/mitglied-werden',
+  confirmation: '/danke',
 } as const;
 
 export type RouteKey = keyof typeof routes;
 
-/** Build an anchor link on the home page for the given locale. */
-export function homeAnchor(lang: Locale, id: string): string {
-  return `${routes.home[lang]}#${id}`;
+/** Build an anchor link on the home page. */
+export function homeAnchor(id: string): string {
+  return `${routes.home}#${id}`;
 }
 
 // === UI strings ===========================================================
@@ -94,113 +84,57 @@ interface UI {
   footerDocuments: string;
 }
 
-export const ui: Record<Locale, UI> = {
-  de: {
-    ctaTrial: 'Probetraining buchen',
-    ctaMember: 'Mitglied werden',
-    skip: 'Zum Inhalt springen',
-    homeAria: 'Startseite',
-    trainingHeading: 'Training',
-    locationHeading: 'Wo wir trainieren',
-    locationIntro: 'Wir trainieren in den Räumen der TSG 78 Heidelberg.',
-    mapsLink: 'Route auf Google Maps öffnen\u00a0↗',
-    mapsAria: 'Route auf Google Maps öffnen (öffnet in einem neuen Tab)',
-    trialHeading: 'Probetraining buchen',
-    pricesHeading: 'Preise',
-    priceSuffix: '/ Monat',
-    joinHeading: 'Bereit beizutreten?',
-    joinIntro:
-      'Hat dir dein Probetraining gefallen und du möchtest regelmäßig mit uns trainieren? Werde Mitglied und tritt dem Verein bei.',
-    whatHeading: 'Was ist Brazilian Jiu-Jitsu?',
-    whatLink: 'Zum Einsteiger-Guide →',
-    aboutHeading: 'Über uns',
-    teamHeading: 'Team',
-    rulesHeading: 'Regeln & Richtlinien',
-    rulesIntro:
-      'Diese Regeln halten unsere Matte sicher, fair und respektvoll für alle. Bitte lies sie – sie gelten für alle, egal ob Anfänger oder Fortgeschrittener.',
-    signupHeading: 'Mitglied werden',
-    confirmationHeading: 'Vielen Dank!',
-    confirmationBody:
-      'Wir haben deine Anmeldung erhalten und melden uns so bald wie möglich bei dir. Bitte prüfe auch deinen Spam-Ordner, falls du nichts von uns hörst.',
-    confirmationBack: 'Zurück zur Startseite',
-    beginnersHeading: 'Einsteiger-Guide',
-    beginnersIntro:
-      'Neu im Brazilian Jiu-Jitsu? Dieser Guide erklärt, was BJJ ist, wie es funktioniert und was du für dein erstes Training brauchst.',
-    schedule: {
-      caption: 'Wöchentliche Trainingszeiten',
-      day: 'Tag',
-      time: 'Zeit',
-      class: 'Kurs',
-      room: 'Raum',
-      roomOnMap: 'Auf der Karte anzeigen',
-    },
-    weekdays: {
-      monday: 'Montag',
-      tuesday: 'Dienstag',
-      wednesday: 'Mittwoch',
-      thursday: 'Donnerstag',
-      friday: 'Freitag',
-      saturday: 'Samstag',
-      sunday: 'Sonntag',
-    },
-    footerContact: 'Kontakt',
-    footerLegal: 'Rechtliches',
-    footerImpressum: 'Impressum',
-    footerDatenschutz: 'Datenschutz',
-    footerDocuments: 'Dokumente',
+export const ui: UI = {
+  ctaTrial: 'Probetraining buchen',
+  ctaMember: 'Mitglied werden',
+  skip: 'Zum Inhalt springen',
+  homeAria: 'Startseite',
+  trainingHeading: 'Training',
+  locationHeading: 'Wo wir trainieren',
+  locationIntro: 'Wir trainieren in den Räumen der TSG 78 Heidelberg.',
+  mapsLink: 'Route auf Google Maps öffnen\u00a0↗',
+  mapsAria: 'Route auf Google Maps öffnen (öffnet in einem neuen Tab)',
+  trialHeading: 'Probetraining buchen',
+  pricesHeading: 'Preise',
+  priceSuffix: '/ Monat',
+  joinHeading: 'Bereit beizutreten?',
+  joinIntro:
+    'Hat dir dein Probetraining gefallen und du möchtest regelmäßig mit uns trainieren? Werde Mitglied und tritt dem Verein bei.',
+  whatHeading: 'Was ist Brazilian Jiu-Jitsu?',
+  whatLink: 'Zum Einsteiger-Guide →',
+  aboutHeading: 'Über uns',
+  teamHeading: 'Team',
+  rulesHeading: 'Regeln & Richtlinien',
+  rulesIntro:
+    'Diese Regeln halten unsere Matte sicher, fair und respektvoll für alle. Bitte lies sie – sie gelten für alle, egal ob Anfänger oder Fortgeschrittener.',
+  signupHeading: 'Mitglied werden',
+  confirmationHeading: 'Vielen Dank!',
+  confirmationBody:
+    'Wir haben deine Anmeldung erhalten und melden uns so bald wie möglich bei dir. Bitte prüfe auch deinen Spam-Ordner, falls du nichts von uns hörst.',
+  confirmationBack: 'Zurück zur Startseite',
+  beginnersHeading: 'Einsteiger-Guide',
+  beginnersIntro:
+    'Neu im Brazilian Jiu-Jitsu? Dieser Guide erklärt, was BJJ ist, wie es funktioniert und was du für dein erstes Training brauchst.',
+  schedule: {
+    caption: 'Wöchentliche Trainingszeiten',
+    day: 'Tag',
+    time: 'Zeit',
+    class: 'Kurs',
+    room: 'Raum',
+    roomOnMap: 'Auf der Karte anzeigen',
   },
-  en: {
-    ctaTrial: 'Book free trial class',
-    ctaMember: 'Become a member',
-    skip: 'Skip to content',
-    homeAria: 'Home',
-    trainingHeading: 'Training',
-    locationHeading: 'Where we train',
-    locationIntro: 'We train in the facilities of TSG 78 Heidelberg.',
-    mapsLink: 'Open route on Google Maps\u00a0↗',
-    mapsAria: 'Open route on Google Maps (opens in a new tab)',
-    trialHeading: 'Book a free trial class',
-    pricesHeading: 'Prices',
-    priceSuffix: '/ month',
-    joinHeading: 'Ready to join?',
-    joinIntro:
-      'Loved your trial and want to train with us regularly? Become a member and join the club.',
-    whatHeading: 'What is Brazilian Jiu-Jitsu?',
-    whatLink: 'Read the beginner’s guide →',
-    aboutHeading: 'About',
-    teamHeading: 'Team',
-    rulesHeading: 'Rules & Guidelines',
-    rulesIntro:
-      'These rules keep our mat safe, fair and respectful for everyone. Please read them – they apply to everybody, whether you’re a beginner or advanced.',
-    signupHeading: 'Become a member',
-    confirmationHeading: 'Thank you!',
-    confirmationBody:
-      'We’ve received your registration and will get back to you as soon as possible. Please also check your spam folder in case you don’t hear from us.',
-    confirmationBack: 'Back to home',
-    beginnersHeading: 'Beginner’s Guide',
-    beginnersIntro:
-      'New to Brazilian Jiu-Jitsu? This guide explains what BJJ is, how it works and what you need for your first session.',
-    schedule: {
-      caption: 'Weekly training times',
-      day: 'Day',
-      time: 'Time',
-      class: 'Class',
-      room: 'Room',
-      roomOnMap: 'Show on the map',
-    },
-    weekdays: {
-      monday: 'Monday',
-      tuesday: 'Tuesday',
-      wednesday: 'Wednesday',
-      thursday: 'Thursday',
-      friday: 'Friday',
-      saturday: 'Saturday',
-      sunday: 'Sunday',
-    },
-    footerContact: 'Contact',
-    footerLegal: 'Legal',
-    footerImpressum: 'Impressum',
-    footerDatenschutz: 'Privacy',
-    footerDocuments: 'Documents',
+  weekdays: {
+    monday: 'Montag',
+    tuesday: 'Dienstag',
+    wednesday: 'Mittwoch',
+    thursday: 'Donnerstag',
+    friday: 'Freitag',
+    saturday: 'Samstag',
+    sunday: 'Sonntag',
   },
+  footerContact: 'Kontakt',
+  footerLegal: 'Rechtliches',
+  footerImpressum: 'Impressum',
+  footerDatenschutz: 'Datenschutz',
+  footerDocuments: 'Dokumente',
 };

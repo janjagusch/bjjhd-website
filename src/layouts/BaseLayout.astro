@@ -4,17 +4,16 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { club } from '../config';
 import { withBase } from '../utils/withBase';
-import { routes, locales, defaultLocale, ui } from '../i18n';
-import type { Locale, RouteKey } from '../i18n';
+import { routes, ui } from '../i18n';
+import type { RouteKey } from '../i18n';
 
 interface Props {
   title?: string;
   description?: string;
-  lang?: Locale;
   /**
-   * If this page exists in multiple languages, pass its route key so the
-   * layout can emit canonical + hreflang alternate links. Omit for
-   * single-language pages (e.g. the German-only legal pages).
+   * Route key of the page. Used for its self-referencing canonical URL and
+   * to hide the back link on the home page. Omit for pages without a route
+   * entry (e.g. the legal pages); the canonical is then derived from the URL.
    */
   routeKey?: RouteKey;
   /** Set to true to keep the page out of search indexes (e.g. confirmation pages). */
@@ -31,24 +30,20 @@ interface Props {
 const {
   title = `${club.name} – Brazilian Jiu-Jitsu`,
   description = club.tagline,
-  lang = defaultLocale,
   routeKey,
   noindex = false,
   ogImage = club.ogImage,
   ogImageAlt = club.ogImageAlt,
 } = Astro.props;
 
-// Map the page language to an Open Graph locale.
-const ogLocale = lang === 'de' ? 'de_DE' : 'en_US';
-
-// Build absolute URLs for canonical + hreflang. `Astro.site` has no base path,
+// Build absolute URLs for the canonical URL. `Astro.site` has no base path,
 // so withBase() supplies it. Falls back to the current URL if `site` is unset.
 function absolute(path: string): string {
   return new URL(withBase(path), Astro.site ?? Astro.url).href;
 }
 
 // GitHub Pages serves directory-style pages with a trailing slash (and
-// 301-redirects the slash-less form), so canonical/hreflang URLs use it too,
+// 301-redirects the slash-less form), so the canonical URL uses it too,
 // matching the <loc> entries in the sitemap.
 function page(path: string): string {
   const href = absolute(path);
@@ -56,20 +51,15 @@ function page(path: string): string {
 }
 
 const canonical = routeKey
-  ? page(routes[routeKey][lang])
+  ? page(routes[routeKey])
   : page(Astro.url.pathname);
 
 // Absolute URL for the share thumbnail (crawlers require an absolute URL).
 const ogImageUrl = absolute(ogImage);
-
-// hreflang alternates: one per locale, plus x-default pointing at the default.
-const alternates = routeKey && routeKey !== 'home'
-  ? locales.map((l) => ({ hreflang: l, href: page(routes[routeKey][l]) }))
-  : [];
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang="de">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -83,20 +73,6 @@ const alternates = routeKey && routeKey !== 'home'
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
 
     <link rel="canonical" href={canonical} />
-    {
-      alternates.map((a) => (
-        <link rel="alternate" hreflang={a.hreflang} href={a.href} />
-      ))
-    }
-    {
-      routeKey && alternates.length > 0 && (
-        <link
-          rel="alternate"
-          hreflang="x-default"
-          href={page(routes[routeKey][defaultLocale])}
-        />
-      )
-    }
 
     <!-- Fonts: Newsreader (headings) + Inter (body) – self-hosted via Vite, no external requests -->
 
@@ -104,7 +80,7 @@ const alternates = routeKey && routeKey !== 'home'
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale" content="de_DE" />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:alt" content={ogImageAlt} />
@@ -120,11 +96,11 @@ const alternates = routeKey && routeKey !== 'home'
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link" href="#main">{ui[lang].skip}</a>
-    {routeKey !== 'home' && <Header lang={lang} />}
+    <a class="skip-link" href="#main">{ui.skip}</a>
+    {routeKey !== 'home' && <Header />}
     <main id="main">
       <slot />
     </main>
-    <Footer lang={lang} />
+    <Footer />
   </body>
 </html>

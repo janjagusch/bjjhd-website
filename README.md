@@ -119,10 +119,12 @@ Kanonische Domain: **https://bjj-heidelberg.org** (`bjjheidelberg.de` leitet
 dorthin weiter). Im Code ist bereits vorhanden:
 
 - `astro.config.mjs`: `site` (Standard `https://bjj-heidelberg.org`, per `SITE_URL` überschreibbar) und
-  `@astrojs/sitemap` → `sitemap-index.xml` / `sitemap-0.xml` mit `hreflang`-Alternativen (de/en, `x-default` = de).
-  Bestätigungs- und Ticketseiten (`noindex`) sind ausgenommen.
+  `@astrojs/sitemap` → `sitemap-index.xml` / `sitemap-0.xml` (nur kanonische, indexierbare deutsche URLs).
+  Bestätigungs- und Ticketseiten (`noindex`) sowie die Weiterleitungen sind ausgenommen.
+- `astro.config.mjs` → `redirects`: die frühere englische Version (`/en/...`) leitet per
+  statischer Weiterleitungsseite (Meta-Refresh + `canonical`) auf die deutschen URLs weiter.
 - `src/pages/robots.txt.ts`: `Allow: /` plus `Sitemap:`-Zeile (aus `site` abgeleitet).
-- `BaseLayout.astro`: `canonical`, `hreflang`, Open Graph / Twitter Cards (Bild: `club.ogImage`
+- `BaseLayout.astro`: selbstreferenzierender `canonical`, Open Graph / Twitter Cards (Bild: `club.ogImage`
   in `src/config.ts`, 1200×630) und `noindex` über die Prop `noindex`.
 - `StructuredData.astro`: JSON-LD `SportsActivityLocation` (Adresse, Öffnungszeiten aus dem Trainingsplan).
 

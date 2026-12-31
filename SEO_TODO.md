@@ -26,20 +26,16 @@ by impact — nothing else ranks meaningfully until the 🔴 items are done.
 
 ## 🟠 High impact
 
-- [x] **Address the language mismatch.** Full bilingual site added.
-  - German is now the **default**, served at the root with localized slugs
-    (`/`, `/ueber-uns`, `/regeln`, `/mitglied-werden`). English moved under
-    `/en` (`/en`, `/en/about`, `/en/rules`, `/en/signup`).
-  - `hreflang` alternates + `x-default` and `canonical` emitted from
-    `BaseLayout` via the page `routeKey` (see `src/i18n.ts` route map).
+- [x] **Address the language mismatch.** The site is German only.
+  - The English version (`/en/...`) was removed; `hreflang` alternates and the
+    language switch are gone. Old `/en/...` URLs are static redirect stubs
+    (`redirects` in `astro.config.mjs`) pointing at the German equivalents.
+  - Every page emits a self-referencing `canonical` from `BaseLayout`.
   - Shared UI strings live in `src/i18n.ts`; structured content in `config.ts`
-    is now `Localized`; page bodies are shared `src/components/content/*`
-    components rendered per-locale. A language switch (EN/DE) is in the header.
+    is plain German strings.
   - German keyword-rich titles/descriptions on every page.
-  - Legal pages (`impressum`, `datenschutz`, `documents`) intentionally remain
-    German-only.
-  - TODO (later): consider translating the legal pages' footer targets / an
-    English Impressum if you want full English-side parity.
+  - TODO (Search Console): validate the redirects for the old `/en/` URLs and,
+    if they linger in the index, request removal of the `/en/` prefix.
 - [x] **Add missing meta / social tags** in `BaseLayout.astro`:
   - [x] `<link rel="canonical">`
   - [x] `og:image` (preview image for WhatsApp / Instagram shares)
@@ -52,10 +48,9 @@ by impact — nothing else ranks meaningfully until the 🔴 items are done.
 
 ## 🟡 Worth doing
 
-- [x] **Add substantive homepage content.** Added a bilingual beginner's guide
-      (`/einsteiger`, `/en/beginners`) covering what BJJ is, its history, rules,
-      health & safety, hygiene and equipment, with a nav entry and sitemap /
-      hreflang coverage. The homepage now opens with a "What is BJJ?" intro
+- [x] **Add substantive homepage content.** Added a beginner's guide
+      (`/einsteiger`) covering what BJJ is, its history, rules,
+      health & safety, hygiene and equipment, with a nav entry and sitemap coverage. The homepage now opens with a "What is BJJ?" intro
       section that links into the guide. Content adapted from the
       [kimono.guru beginners guide](https://github.com/janjagusch/kimono.guru/blob/main/docs/beginners.md).
 - [ ] **Replace SVG placeholder images with real photos.** Use descriptive

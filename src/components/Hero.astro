@@ -1,14 +1,5 @@
 ---
 import { withBase } from '../utils/withBase';
-import { defaultLocale } from '../i18n';
-import type { Locale } from '../i18n';
-
-interface Props {
-  lang?: Locale;
-}
-
-const { lang = defaultLocale } = Astro.props;
-const de = lang === 'de';
 const photo = withBase('/images/home/daylight-training.webp');
 const smallPhoto = withBase('/images/home/daylight-training-small.webp');
 ---
@@ -17,11 +8,9 @@ const smallPhoto = withBase('/images/home/daylight-training-small.webp');
   <div class="container container--wide hero__intro">
     <h1 id="hero-title">Jiu-Jitsu <span>in Heidelberg.</span></h1>
     <div class="hero__actions">
-      <p>{de
-        ? 'Brazilian Jiu-Jitsu im Gi. Für Anfänger und Fortgeschrittene ab 16.'
-        : 'Brazilian Jiu-Jitsu in the gi. For beginners and experienced grapplers aged 16 and up.'}</p>
+      <p>Brazilian Jiu-Jitsu im Gi. Für Anfänger und Fortgeschrittene ab 16.</p>
       <a href="#trial" class="btn btn--primary">
-        {de ? 'Gratis Probetraining' : 'Book a free trial'}
+        Gratis Probetraining
         <span aria-hidden="true">↓</span>
       </a>
     </div>
@@ -34,9 +23,7 @@ const smallPhoto = withBase('/images/home/daylight-training-small.webp');
     width="1760"
     height="1320"
     fetchpriority="high"
-    alt={de
-      ? 'Drei Paare trainieren auf rot-blauen Matten in einer Halle mit großen Fenstern.'
-      : 'Three pairs train on red and blue mats in a gym with large windows.'}
+    alt="Drei Paare trainieren auf rot-blauen Matten in einer Halle mit großen Fenstern."
   />
 </section>
 

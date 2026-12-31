@@ -1,15 +1,8 @@
 ---
 import { club, contact, social } from '../config';
 import { withBase } from '../utils/withBase';
-import { ui, defaultLocale } from '../i18n';
-import type { Locale } from '../i18n';
-
-interface Props {
-  lang?: Locale;
-}
-
-const { lang = defaultLocale } = Astro.props;
-const t = ui[lang];
+import { ui } from '../i18n';
+const t = ui;
 const year = new Date().getFullYear();
 ---
 

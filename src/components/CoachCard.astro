@@ -1,15 +1,12 @@
 ---
 import type { Coach } from '../config';
 import { withBase } from '../utils/withBase';
-import { defaultLocale } from '../i18n';
-import type { Locale } from '../i18n';
 
 interface Props {
   coach: Coach;
-  lang?: Locale;
 }
 
-const { coach, lang = defaultLocale } = Astro.props;
+const { coach } = Astro.props;
 ---
 
 <article class="coach card">
@@ -17,7 +14,7 @@ const { coach, lang = defaultLocale } = Astro.props;
     <img
       class="coach__photo"
       src={withBase(coach.photo)}
-      alt={coach.photoAlt[lang]}
+      alt={coach.photoAlt}
       width="800"
       height="800"
       loading="lazy"
@@ -40,9 +37,9 @@ const { coach, lang = defaultLocale } = Astro.props;
   </div>
   <div class="coach__body">
     <h3 class="coach__name">{coach.name}</h3>
-    <p class="coach__belt">{coach.belt[lang]}</p>
-    {coach.tagline && <p class="coach__tagline">{coach.tagline[lang]}</p>}
-    {coach.bio && <p class="coach__bio">{coach.bio[lang]}</p>}
+    <p class="coach__belt">{coach.belt}</p>
+    {coach.tagline && <p class="coach__tagline">{coach.tagline}</p>}
+    {coach.bio && <p class="coach__bio">{coach.bio}</p>}
   </div>
 </article>
 

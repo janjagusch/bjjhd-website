@@ -16,18 +16,10 @@
 import { Picture } from 'astro:assets';
 import campusImage from '../assets/venue/tsg-campus.jpg';
 import { venueMap } from '../config';
-import { defaultLocale } from '../i18n';
-import type { Locale } from '../i18n';
-
-interface Props {
-  lang?: Locale;
-}
-
-const { lang = defaultLocale } = Astro.props;
 
 const markers = venueMap.buildings.map((building) => ({
   ...building,
-  label: building.label[lang],
+  label: building.label,
 }));
 ---
 
@@ -35,7 +27,7 @@ const markers = venueMap.buildings.map((building) => ({
   <div class="venue-map__frame">
     <Picture
       src={campusImage}
-      alt={venueMap.alt[lang]}
+      alt={venueMap.alt}
       widths={[640, 960, 1360, 1848, 2464]}
       sizes="(min-width: 1100px) 1040px, 100vw"
       formats={['avif', 'webp']}
@@ -60,7 +52,7 @@ const markers = venueMap.buildings.map((building) => ({
     }
   </div>
   <figcaption class="venue-map__caption">
-    {venueMap.attribution[lang]} (<a
+    {venueMap.attribution} (<a
       href={venueMap.licenceUrl}
       target="_blank"
       rel="license noopener noreferrer">dl-de/by-2-0</a>)
