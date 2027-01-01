@@ -4,8 +4,9 @@
  *
  * After the free trial class, non-members need a ticket for instructed
  * classes. The open mat stays free for everyone. The checkout itself is a
- * Campai one-use ticket card (`campai.ticketCardUrl` in src/config.ts).
+ * Campai guest checkout (`campai.ticketsSrc` in src/config.ts).
  */
+import CampaiSignup from '../CampaiSignup.astro';
 import { campai } from '../../config';
 import { withBase } from '../../utils/withBase';
 import { routes, homeAnchor } from '../../i18n';
@@ -23,7 +24,8 @@ import { routes, homeAnchor } from '../../i18n';
       </p>
       <p>
         Du willst noch kein Mitglied werden? Ein Tagesticket kostet 10 € und
-        gilt für eine Person bei einem angeleiteten Training deiner Wahl.
+        gilt für eine Person bei einem angeleiteten Training deiner Wahl bis
+        zum 31. Dezember 2027.
       </p>
       <p>
         Die Open Mat ist für alle kostenlos. Dafür brauchst du kein Tagesticket.
@@ -32,13 +34,15 @@ import { routes, homeAnchor } from '../../i18n';
 
 
     <div class="checkout">
-      <a class="btn btn--primary" href={campai.ticketCardUrl} target="_blank" rel="noopener noreferrer">
-        Tagesticket kaufen
-      </a>
+      <CampaiSignup
+        src={campai.ticketsSrc}
+        title="Tagesticket kaufen (bereitgestellt von Campai)"
+      />
       <p>
-        Der Kauf erfolgt bei Campai. Dafür brauchst du ein Campai-Konto.
-        Nach der Zahlung bekommst du dein Ticket per E-Mail und kannst es beim
-        Training einmalig einlösen.
+        Du brauchst kein Campai-Konto und wählst beim Kauf keinen festen Termin.
+        Nach der Zahlung bekommst du dein Ticket per E-Mail. Zeige den QR-Code
+        beim Training vor, um das Ticket einmalig einzulösen. Eine Erstattung
+        ist nach dem Kauf nicht möglich.
       </p>
     </div>
   </div>
@@ -47,6 +51,10 @@ import { routes, homeAnchor } from '../../i18n';
 <style>
   .checkout {
     margin-top: var(--space-xl);
+  }
+
+  .checkout :global(.campai) {
+    margin-inline: 0;
   }
 
   .checkout p {
