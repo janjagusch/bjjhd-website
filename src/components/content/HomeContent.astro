@@ -5,7 +5,7 @@ import TrainingSchedule from '../TrainingSchedule.astro';
 import CampaiSignup from '../CampaiSignup.astro';
 import VenueMap from '../VenueMap.astro';
 import StructuredData from '../StructuredData.astro';
-import { campai, club, contact, pricing, trainingSchedule } from '../../config';
+import { beginnersCourse, campai, club, contact, pricing, trainingSchedule } from '../../config';
 import { withBase } from '../../utils/withBase';
 import { ui, routes, homeAnchor } from '../../i18n';
 const t = ui;
@@ -13,6 +13,22 @@ const t = ui;
 
 <StructuredData />
 <Hero />
+
+<section class="course-banner" aria-labelledby="course-banner-title">
+  <div class="container container--wide course-banner__inner">
+    <div>
+      <p class="course-banner__eyebrow">Neu ab {beginnersCourse.startDate}</p>
+      <h2 id="course-banner-title">Anfängerkurs: BJJ von Grund auf lernen</h2>
+      <p>
+        {beginnersCourse.classes} Donnerstage um {beginnersCourse.time} Uhr.
+        Die erste Einheit ist kostenlos. Vorkenntnisse brauchst du nicht.
+      </p>
+    </div>
+    <a class="course-banner__link" href={withBase(routes.course)}>
+      Zum Anfängerkurs <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
 
 <section class="section--dark training-overview" id="training" aria-labelledby="training-times-title">
   <div class="container container--wide training-overview__inner">
@@ -177,6 +193,58 @@ const t = ui;
 </section>
 
 <style>
+  .course-banner {
+    background: var(--color-action);
+    color: var(--color-text);
+  }
+
+  .course-banner__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xl);
+    padding-block: clamp(24px, 3vw, 42px);
+  }
+
+  .course-banner__eyebrow {
+    font-size: var(--fs-300);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .course-banner h2 {
+    color: inherit;
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    line-height: 1.05;
+    margin-block: 0.35rem 0.5rem;
+  }
+
+  .course-banner__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-shrink: 0;
+    padding: 0.85rem 1.2rem;
+    background: var(--color-text);
+    color: var(--color-bg);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .course-banner__link:hover {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  @media (max-width: 700px) {
+    .course-banner__inner {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+  }
+
   .training-overview__inner {
     display: grid;
     grid-template-columns: minmax(195px, 1.3fr) repeat(3, 1fr);
