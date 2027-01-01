@@ -4,9 +4,8 @@
  *
  * After the free trial class, non-members need a ticket for instructed
  * classes. The open mat stays free for everyone. The checkout itself is a
- * Campai event form (`campai.ticketsSrc` in src/config.ts).
+ * Campai one-use ticket card (`campai.ticketCardUrl` in src/config.ts).
  */
-import CampaiSignup from '../CampaiSignup.astro';
 import { campai } from '../../config';
 import { withBase } from '../../utils/withBase';
 import { routes, homeAnchor } from '../../i18n';
@@ -23,8 +22,8 @@ import { routes, homeAnchor } from '../../i18n';
         Beitrag enthalten.
       </p>
       <p>
-        Du willst noch kein Mitglied werden? Mit einem Tagesticket kannst du
-        an einem angeleiteten Training teilnehmen.
+        Du willst noch kein Mitglied werden? Ein Tagesticket kostet 10 € und
+        gilt für eine Person bei einem angeleiteten Training deiner Wahl.
       </p>
       <p>
         Die Open Mat ist für alle kostenlos. Dafür brauchst du kein Tagesticket.
@@ -33,22 +32,25 @@ import { routes, homeAnchor } from '../../i18n';
 
 
     <div class="checkout">
-      <CampaiSignup
-        src={campai.ticketsSrc}
-        title="Tagesticket buchen (bereitgestellt von Campai)"
-      />
+      <a class="btn btn--primary" href={campai.ticketCardUrl} target="_blank" rel="noopener noreferrer">
+        Tagesticket kaufen
+      </a>
+      <p>
+        Der Kauf erfolgt bei Campai. Dafür brauchst du ein Campai-Konto.
+        Nach der Zahlung bekommst du dein Ticket per E-Mail und kannst es beim
+        Training einmalig einlösen.
+      </p>
     </div>
   </div>
 </section>
 
 <style>
-  /* CampaiSignup centers itself by default; align it with the text here. */
   .checkout {
     margin-top: var(--space-xl);
   }
 
-  .checkout :global(.campai) {
-    margin-inline: 0;
+  .checkout p {
+    margin-top: var(--space-md);
   }
 
   .section__intro p + p {
