@@ -288,9 +288,9 @@ export const campai = {
   // One checkout for the full January 2027 beginners course.
   beginnersTicketSrc:
     'https://app.campai.com/em/a3f04/events/6b338467c55680da24c9d44e',
-  // Ticket checkout for instructed classes (non-members, after the trial).
-  ticketsSrc:
-    'https://app.campai.com/em/a3f04/events/6ab695e169253fe02a1d7677/checkout',
+  // One-use ticket card for instructed classes (non-members, after the trial).
+  ticketCardUrl:
+    'https://app.campai.com/app/shop/6b37b1bcca5a8614816475cf/punch-cards/6b37b103385bf6320d742b32',
 };
 
 // === Beginners course / Anfängerkurs =====================================
